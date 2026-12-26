@@ -1,0 +1,22 @@
+{
+  "name": "hardcodevibes",
+  "interface": {
+    "displayName": "HardCodeVibes"
+  },
+  "plugins": [
+    {
+      "name": "exceljs-tools",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/HardCodeVibes/ai-marketplace.git",
+        "path": "./plugins/exceljs-tools",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

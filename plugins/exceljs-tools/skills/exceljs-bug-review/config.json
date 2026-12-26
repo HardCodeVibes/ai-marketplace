@@ -1,0 +1,12 @@
+{
+  "upstream": "exceljs/exceljs",
+  "fork": "HardCodeVibes/exceljs",
+  "branch": "hcv-main",
+  "npmPackage": "@hardcodevibes/exceljs",
+  "assignee": "mkloubert",
+  "label": "bug",
+  "testWorkflow": "Tests",
+  "releaseWorkflow": "Release",
+  "repoDir": "/workspace/exceljs",
+  "workDir": "/workspace/.aitools/exceljs-bug-review"
+}

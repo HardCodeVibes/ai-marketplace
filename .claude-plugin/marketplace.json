@@ -1,0 +1,24 @@
+{
+  "name": "hardcodevibes",
+  "description": "Plugins from HardCodeVibes.",
+  "owner": {
+    "name": "Marcel Joachim Kloubert"
+  },
+  "plugins": [
+    {
+      "name": "exceljs-tools",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/HardCodeVibes/ai-marketplace.git",
+        "path": "plugins/exceljs-tools",
+        "ref": "main"
+      },
+      "description": "Tools for the fork HardCodeVibes/exceljs: review an issue of exceljs/exceljs and release the fix.",
+      "author": {
+        "name": "Marcel Joachim Kloubert"
+      },
+      "license": "MIT",
+      "category": "productivity"
+    }
+  ]
+}

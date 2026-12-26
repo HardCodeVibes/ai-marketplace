@@ -1,0 +1,25 @@
+{
+  "number": 3113,
+  "title": "fix: remove U+FFFE and U+FFFF when writing XML",
+  "html_url": "https://github.com/exceljs/exceljs/pull/3113",
+  "state": "open",
+  "comments": 0,
+  "review_comments": 0,
+  "body": "## Summary\n\nFixes #3112.\n\nXML 1.0 does not allow U+FFFE and U+FFFF. `xmlEncode` already removes the control characters that XML forbids, but it passed these two through, so a workbook with one of them in a cell value, a sheet name or other text encoded with `xmlEncode` was written as XML that is not well-formed. ExcelJS itself fails to read such a file back (`disallowed character`).\n\nThis removes both characters in `xmlEncode`, like the control characters. The change applies to the text and the attribute values that are serialized through `xmlEncode`, which includes what `XmlStream.writeText` and its attribute helpers write, for `Workbook` and for the streaming `WorkbookWriter`. Paths that write raw XML (for example the pivot table xforms, see #2996) stay outside this change.\n\n## Test plan\n\n- New in `spec/unit/utils/utils.spec.js`: `xmlEncode` removes U+FFFE and U+FFFF, and keeps U+FFFD and characters outside the Basic Multilingual Plane.\n- New in `spec/integration/workbook/workbook.spec.js` and `spec/integration/workbook-xlsx-writer/workbook-xlsx-writer.spec.js`: cell values with these characters are written and read back, with `Workbook` and with `WorkbookWriter`. Without the change in `lib/utils/utils.js`, the first unit test fails and both integration tests fail with `disallowed character`.\n- `npm install` and `npm test`, as the `test` job of `tests.yml` runs them, in Docker's official `node` images for Node.js 10, 12, 14, 16, 17, 18, 19 and 20 (Linux), on `master` and on this branch. `master`: 883 unit, 195 integration and 1 end-to-end tests and 3 browser specs pass on every version. This branch: 885, 197, 1 and 3 pass on every version, with one exception: one run on Node.js 19 failed in `spec/integration/issues/issue-1328-xlsx-worksheet-reader-date.spec.js`, a test of the streaming reader, which only reads a fixture file (`xmlEncode` is called only when writing). That test fails now and then without this change as well (run alone on Node.js 19: 4 of 40 runs on `master`, 3 of 40 on this branch), and a second full run on Node.js 19 passed.\n- `npm run benchmark` and `tsc index.d.ts`, the steps of the `benchmark` and `typescript` jobs, on Node.js 18: both pass on `master` and on this branch.\n- `tests.yml` on GitHub's runners, in my fork, on `master` and on this branch, with its three `actions/cache` steps removed (GitHub now fails at setup every job that uses the pinned `actions/cache` v3.3.2, so this repository's own runs would fail the same way): on both, `setup-node` finds no Node.js 10, 12 or 14 for `macOS-latest` (arm64), and the `typescript` job cannot find `tsc`. Of the other 21 matrix jobs, `npm test` failed on `master` in 17 and on this branch in 16: every macOS and Windows job, and on Ubuntu different jobs in the two runs. Every failure was in `test:integration`, in one of the same three streaming reader tests on both (issue 1328, pull request 1431, `WorkbookReader Serialise xlsx file`), so the end-to-end and browser steps ran only in the Ubuntu jobs that passed. The new tests passed in all 21 jobs on this branch.\n- Beyond the suites, on Node.js 20: a script wrote the workbooks below, and every XML part of the written files was checked with Python's expat:\n  - `Workbook`: both characters in cell values, rich text, a hyperlink (text, target and tooltip), a formula and its result, a number format, a font name, a note, data validation texts, the header and footer, a table, a defined name, the sheet name and the document properties. On `master` 9 parts of the file are not well-formed; with this change all parts parse.\n  - `WorkbookWriter`, with shared and with inline strings: the same without the table, the defined name and the tooltip, and with `creator` as the only document property. On `master` 8 and 7 parts are not well-formed; with this change all parts parse.\n\n## Related to source code (for typings update)\n\nNot a typings update.\n",
+  "merged_at": null,
+  "merge_commit_sha": "89c5916eb632c2537b9f1178bb22ce46c88fcc2a",
+  "user": {
+    "login": "dennev",
+    "type": "User"
+  },
+  "head": {
+    "ref": "fix/xml-encode-noncharacters",
+    "sha": "e1620f48e4efb7efc26abe75223cd6bf1afd4b2f",
+    "repo": {
+      "full_name": "dennev/exceljs"
+    }
+  },
+  "base": {
+    "ref": "master"
+  }
+}

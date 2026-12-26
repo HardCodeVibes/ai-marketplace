@@ -1,0 +1,26 @@
+[
+  {
+    "event": "cross-referenced",
+    "source": {
+      "issue": {
+        "number": 3113,
+        "html_url": "https://github.com/exceljs/exceljs/pull/3113",
+        "pull_request": {
+          "html_url": "https://github.com/exceljs/exceljs/pull/3113"
+        }
+      }
+    }
+  },
+  {
+    "event": "cross-referenced",
+    "source": {
+      "issue": {
+        "number": 5,
+        "html_url": "https://github.com/xcybplx/exceljs-community/pull/5",
+        "pull_request": {
+          "html_url": "https://github.com/xcybplx/exceljs-community/pull/5"
+        }
+      }
+    }
+  }
+]

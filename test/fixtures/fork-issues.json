@@ -1,0 +1,309 @@
+[
+  {
+    "number": 13,
+    "title": "fix: read hyperlinks that are shared by a range of cells (#11)",
+    "html_url": "https://github.com/HardCodeVibes/exceljs/pull/13",
+    "state": "closed",
+    "body": "Excel stores one hyperlink for a whole range, for example when a link is pasted into multiple cells. ExcelJS used the range as a single cell address, so these links were lost on load.\n\n**What changed**\n\n- The link of a range is now applied to all plain text cells in it, also when the range belongs to merged cells.\n- Numbers, dates, booleans, formulas, rich text and empty cells stay unchanged. They do not get the link, because a hyperlink value can only hold plain text.\n- A cell's own link wins over the link of the range.\n- Invalid ranges are ignored, so the file still loads.\n- Version is now 5.0.4.\n\n**Please note:** affected cells now return `{text, hyperlink}` instead of a string.\n\n**Tests:** 14 new tests. Unit, integration and end-to-end tests pass. I tested with generated XLSX files, not with a file saved by Excel.\n\n**Known limit:** a range with more than 65,530 text cells can exceed Excel's hyperlink limit after saving. This will be handled in a separate issue.\n\nBased on https://github.com/exceljs/exceljs/pull/3118",
+    "user": {
+      "login": "mkloubert",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "assignees": [
+      {
+        "login": "mkloubert"
+      }
+    ],
+    "type": null,
+    "pull_request": {
+      "html_url": "https://github.com/HardCodeVibes/exceljs/pull/13"
+    }
+  },
+  {
+    "number": 12,
+    "title": "[BUG] Saving a large hyperlink range can exceed Excel's limit of 65,530 links per worksheet",
+    "html_url": "https://github.com/HardCodeVibes/exceljs/issues/12",
+    "state": "open",
+    "body": "Excel can store one hyperlink for a whole range of cells:\n\n```xml\n<hyperlink ref=\"A1:A70000\" r:id=\"rId1\"/>\n```\n\nSince the fix for #11, ExcelJS reads this link for every plain text cell in the range. When the file is saved, ExcelJS writes one `<hyperlink>` element and one relationship for each cell.\n\nExcel allows 65,530 hyperlinks per worksheet. A large range can go over this limit after loading and saving. Excel may then report the file as damaged and offer to repair it.\n\nBefore the fix for #11, these links were lost on load, so this case did not reach the limit.\n\n## Steps to reproduce\n\n1. Create a worksheet with 70,000 text cells in column A.\n2. Add one hyperlink for the range `A1:A70000`.\n3. Load the file with ExcelJS and save it again.\n4. Look at `xl/worksheets/sheet1.xml` in the new file.\n\n**Current result:** the file has 70,000 `<hyperlink>` elements.\n\n**Expected result:** the file has one `<hyperlink>` element for the range, or at least stays below the limit.\n\n## Possible solution\n\nWhen saving, combine neighbouring cells into one range if they have the same target and the same tooltip.\n\nThings to check:\n\n- Cells with different targets or tooltips must stay separate.\n- Internal links must still work.\n- The streaming writer has its own code for hyperlinks. Decide if it needs the same change.\n\n## Notes\n\n- This should be rare, because it needs more than 65,530 linked text cells in one worksheet.\n- The number of `<hyperlink>` elements was counted in a test. The file was not opened in Excel, so the repair message is not confirmed.\n- A smaller file would be another benefit, because each link also needs its own relationship.",
+    "user": {
+      "login": "mkloubert",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "name": "bug"
+      },
+      {
+        "name": "found by Claude"
+      }
+    ],
+    "assignees": [],
+    "type": {
+      "name": "Bug"
+    }
+  },
+  {
+    "number": 11,
+    "title": "[BUG] Hyperlinks pasted into multiple cells at once are not parsed correctly",
+    "html_url": "https://github.com/HardCodeVibes/exceljs/issues/11",
+    "state": "closed",
+    "body": "@axiac @DOKL57\n\nFYI: I am not sure if the original ExcelJS project is still maintained. So yesterday I created this fork and published it on npm: https://www.npmjs.com/package/@hardcodevibes/exceljs\n\nThe fork also fixes security issues that have been unpatched for years. You can see all changes here:\nhttps://github.com/HardCodeVibes/exceljs/compare/ac96f9a61e9799c7776bd940f05c4a51d7200209...28a6d033fbaa20bd4b5e9896016d97c692759f7a\n\nI asked Claude Code to check your issue and pull request. This is what it found:\n\n> I can reproduce this bug. When one hyperlink covers a range like `A2:A4`, ExcelJS reads the range as a single cell address. The links are missing after loading, and they are lost when you save the file again.\n>\n> I also tested https://github.com/exceljs/exceljs/pull/3118. It fixes the reported case, but it causes new problems for some cells inside a link range:\n>\n> - Formulas are lost. Only the result stays, as text.\n> - Saving can fail if the range contains the first cell of a shared formula, but not all cells that use it.\n> - Numbers, dates and booleans become text after saving.\n> - If a cell has its own link, the link of the range replaces it.\n>\n> My suggestion: use the fix from the PR, but only for text cells that do not have their own link. In my tests, this fixed the reported case and avoided the problems above. The existing unit and integration tests also passed.\n>\n> One limit remains: formulas, numbers and dates inside a link range still lose their link, as they do today. But they keep their content.\n>\n> I tested with generated XLSX files, not with a file saved by Excel.\n\nI will include this fix in the new version 5.0.4\n\nIf you know of other issues or want to open pull requests, you are very welcome to do so :-)\n\nFeel free to share this with others. I am happy to accept both AI and non-AI PRs.",
+    "user": {
+      "login": "mkloubert",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "assignees": [
+      {
+        "login": "mkloubert"
+      }
+    ],
+    "type": {
+      "name": "Bug"
+    }
+  },
+  {
+    "number": 10,
+    "title": "Fix `test:typescript` and run it in the CI",
+    "html_url": "https://github.com/HardCodeVibes/exceljs/issues/10",
+    "state": "open",
+    "body": "One of the two tests in `spec/typescript/exceljs.spec.ts` fails. It calls `xlsx.createInputStream()`, but this method only throws an error since version 4. The CI does not run `npm run test:typescript`, so nobody sees the problem.\n\nTasks:\n\n- Use `xlsx.read(stream)` in the test.\n- Run `npm run test:typescript` in the CI, after the build.\n- Mark `createInputStream` of `Csv` in `index.d.ts` as `@deprecated`. It also only throws an error.",
+    "user": {
+      "login": "mkloubert",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "name": "bug"
+      },
+      {
+        "name": "found by Claude"
+      }
+    ],
+    "assignees": [],
+    "type": {
+      "name": "Bug"
+    }
+  },
+  {
+    "number": 9,
+    "title": "[BUG] Notes on empty cells are lost when a file is loaded",
+    "html_url": "https://github.com/HardCodeVibes/exceljs/issues/9",
+    "state": "open",
+    "body": "`workbook.xlsx.load()` ignores a note when its cell is not in the worksheet XML. This happens when the cell has no value and no style. If you load and save such a file, the note is gone.\n\nSteps to reproduce:\n\n```js\nconst wb = new ExcelJS.Workbook();\nwb.addWorksheet('Sheet1').getCell('B1').note = 'note';\nconst buffer = await wb.xlsx.writeBuffer();\n\nconst wb2 = new ExcelJS.Workbook();\nawait wb2.xlsx.load(buffer);\nconsole.log(wb2.getWorksheet('Sheet1').getCell('B1').note); // undefined\n```\n\nThe note is in `xl/comments1.xml`, so only the reading is wrong.\n\nExpected: the output is `note`.",
+    "user": {
+      "login": "mkloubert",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "name": "bug"
+      },
+      {
+        "name": "found by Claude"
+      }
+    ],
+    "assignees": [],
+    "type": {
+      "name": "Bug"
+    }
+  },
+  {
+    "number": 8,
+    "title": "[BUG] Streaming writer loses notes in rows without values",
+    "html_url": "https://github.com/HardCodeVibes/exceljs/issues/8",
+    "state": "open",
+    "body": "The streaming `WorkbookWriter` does not write a note when no cell in the row has a value. There is no error, the note is just missing in the file. The normal writer saves it.\n\nSteps to reproduce:\n\n```js\nconst wb = new ExcelJS.stream.xlsx.WorkbookWriter({filename: 'out.xlsx'});\nconst ws = wb.addWorksheet('Sheet1');\nws.getCell('B1').note = 'note';\nws.commit();\nawait wb.commit();\n```\n\nThe file has no `xl/comments1.xml`.\n\nExpected: the note is in the file.\n\nLikely cause: `_writeRow()` in `lib/stream/xlsx/worksheet-writer.js` skips rows without values and without a height.",
+    "user": {
+      "login": "mkloubert",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "name": "bug"
+      },
+      {
+        "name": "found by Claude"
+      }
+    ],
+    "assignees": [],
+    "type": {
+      "name": "Bug"
+    }
+  },
+  {
+    "number": 7,
+    "title": "[BUG] Worksheet with a table and a note has the wrong element order",
+    "html_url": "https://github.com/HardCodeVibes/exceljs/issues/7",
+    "state": "open",
+    "body": "The normal writer (`workbook.xlsx`) writes `<legacyDrawing>` as the last element of the worksheet. The OOXML schema needs it before `<picture>` and `<tableParts>`. Excel may report such files as corrupted.\n\nThe order is wrong when a sheet has a note together with:\n\n- a table\n- a background image\n\nSteps to reproduce:\n\n```js\nconst wb = new ExcelJS.Workbook();\nconst ws = wb.addWorksheet('Sheet1');\nws.addTable({name: 'T', ref: 'A1', headerRow: true, columns: [{name: 'x'}], rows: [[1]]});\nws.getCell('C1').value = 1;\nws.getCell('C1').note = 'note';\nawait wb.xlsx.writeFile('out.xlsx');\n```\n\nIn `xl/worksheets/sheet1.xml`, `<tableParts>` comes before `<legacyDrawing>`.\n\nExpected: `<legacyDrawing>` comes after `<drawing>` and before `<picture>`, `<tableParts>` and `<extLst>`.\n\nThe code is in `render()` in `lib/xlsx/xform/sheet/worksheet-xform.js`.\n\nThe wrong order is confirmed in the XML. It is not tested in Excel yet. Maybe related: exceljs/exceljs#1616, exceljs/exceljs#1369, exceljs/exceljs#1429",
+    "user": {
+      "login": "mkloubert",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "name": "bug"
+      },
+      {
+        "name": "found by Claude"
+      }
+    ],
+    "assignees": [],
+    "type": {
+      "name": "Bug"
+    }
+  },
+  {
+    "number": 6,
+    "title": "fix: write streamed worksheet elements in schema order (#5)",
+    "html_url": "https://github.com/HardCodeVibes/exceljs/pull/6",
+    "state": "closed",
+    "body": "The streaming WorkbookWriter now writes all worksheet elements in the order of the OOXML schema. Before this fix, Excel could report some files as corrupted.\n\nChanges:\n\n- Sheet protection comes directly after the sheet data.\n- Hyperlinks come after conditional formatting and data validations.\n- The background image comes after the header/footer, page breaks and comments.\n- New integration tests create real files and check the order in the XML.\n- The version is now 5.0.3.\n\nOnly the order in the file changes. The API stays the same.\n\nThis is based on exceljs/exceljs#3121. The fix for the background image and the integration tests are new.\n\nUnit, integration and end-to-end tests pass locally. The browser test runs in the CI.",
+    "user": {
+      "login": "mkloubert",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "assignees": [
+      {
+        "login": "mkloubert"
+      }
+    ],
+    "type": null,
+    "pull_request": {
+      "html_url": "https://github.com/HardCodeVibes/exceljs/pull/6"
+    }
+  },
+  {
+    "number": 5,
+    "title": "[BUG] Streaming WorksheetWriter writes hyperlinks before dataValidations (and sheetProtection out of order), Excel reports the file as corrupted",
+    "html_url": "https://github.com/HardCodeVibes/exceljs/issues/5",
+    "state": "open",
+    "body": "@vitor-machado04 @draarivpatel-ui\n\nFYI: I am not sure if the original ExcelJS project is still maintained. So yesterday I created this fork and published it on npm: https://www.npmjs.com/package/@hardcodevibes/exceljs\n\nThe fork also fixes security issues that have been unpatched for years. You can see all changes here:\nhttps://github.com/HardCodeVibes/exceljs/compare/ac96f9a61e9799c7776bd940f05c4a51d7200209...d83e66a4f5f85226214a6ec1710f92c1c633c2db\n\nI asked Claude Code to check your issue and pull request. This is what it found:\n\n> The streaming WorkbookWriter writes some worksheet elements in the wrong order. The OOXML schema needs a fixed order. Excel can report such files as corrupted (see exceljs/exceljs#3120).\n>\n> hcv-main has this bug too. The order is wrong when a sheet has:\n>\n> - hyperlinks together with data validations or conditional formatting\n> - sheet protection together with an auto filter, merged cells, hyperlinks, data validations or conditional formatting\n> - a background image together with a header/footer, page breaks or comments\n>\n> The fix in exceljs/exceljs#3121 is correct, but it does not solve the background image case.\n>\n> Plan:\n>\n> - Use the fix from exceljs/exceljs#3121.\n> - Also write the background image after the header/footer, page breaks and comments.\n> - Add an integration test that creates a real file and checks the order in the XML.\n>\n> Only the order in the file changes. The API stays the same.\n>\n> The wrong order is confirmed in the generated XML. A test in Excel itself is still open.\n\nI will include this fix in the new version 5.0.3\n\nIf you know of other issues or want to open pull requests, you are very welcome to do so :-)\n\nFeel free to share this with others. I am happy to accept both AI and non-AI PRs.",
+    "user": {
+      "login": "mkloubert",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "assignees": [],
+    "type": {
+      "name": "Bug"
+    }
+  },
+  {
+    "number": 4,
+    "title": "fix: keep literal _xHHHH_ texts and control characters in xlsx files",
+    "html_url": "https://github.com/HardCodeVibes/exceljs/pull/4",
+    "state": "closed",
+    "body": "## Changes\n\n- **Writing:** text that looks like an escape code is now escaped (`_x000D_` → `_x005F_x000D_`).\n- **Reading:** `load()` and the streaming `WorkbookReader` now decode escape codes in all text cells and formula results. Lowercase codes like `_x000a_` work too.\n- **Tables:** column names and total labels are escaped and decoded in the same way.\n\n## Changed behavior\n\n- Control characters like `\\x01` are no longer removed from cell text. They are saved as escape codes, so the file is still valid. I updated the test for upstream issue 234.\n- Code that writes `_x000D_` on purpose to get a line break now gets the literal text.\n\n## Known limit\n\nFormulas are not escaped. This only matters for a table with a totals row and a column name like `_x0041_`. We should test this in Excel first.\n\n## Tests\n\nUnit, integration, end-to-end and dist tests pass. I did not run the browser tests or open the files in Excel.\n\nBased on https://github.com/exceljs/exceljs/pull/3129",
+    "user": {
+      "login": "mkloubert",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "assignees": [
+      {
+        "login": "mkloubert"
+      }
+    ],
+    "type": null,
+    "pull_request": {
+      "html_url": "https://github.com/HardCodeVibes/exceljs/pull/4"
+    }
+  },
+  {
+    "number": 3,
+    "title": "[BUG] writeBuffer() does not escape literal _xHHHH_ sequences, corrupting cell strings on load()",
+    "html_url": "https://github.com/HardCodeVibes/exceljs/issues/3",
+    "state": "closed",
+    "body": "@smorimoto @ImmortalWhiteIsBack\n\nFYI: I am not sure if the original ExcelJS project is still maintained. So yesterday I created this fork and published it on npm: https://www.npmjs.com/package/@hardcodevibes/exceljs\n\nThe fork also fixes security issues that have been unpatched for years. You can see all changes here:\nhttps://github.com/HardCodeVibes/exceljs/compare/ac96f9a61e9799c7776bd940f05c4a51d7200209...4fd7f1db5ddc75a73111b31342a14839dfd5adeb\n\nI asked Claude Code to check your issue and pull request. This is what it found:\n\n> In xlsx files, _xHHHH_ is an escape code for a character. If a cell contains this as normal text, it must be written as _x005F_xHHHH_.\n>\n> We do not escape it when writing. After writeBuffer() and load(), \"_x000D_\" becomes \"\\r\" and \"_x0041_\" becomes \"A\".\n>\n> The streaming WorkbookReader also does not decode these codes in shared strings and inline strings. It reads a correctly escaped \"_x000D_\" as \"_x005F_x000D_\".\n>\n> To fix this, we should escape the text when writing (as in the upstream PR), decode it in the WorkbookReader, and add tests for both. The upstream PR alone is not enough, because the WorkbookReader would then return wrong text for our own files.\n\nI will include this fix in the new version 5.0.2.\n\nIf you know of other issues or want to open pull requests, you are very welcome to do so :-)\n\nFeel free to share this with others. I am happy to accept both AI and non-AI PRs.\n\nUpstream issue: https://github.com/exceljs/exceljs/issues/3128\nUpstream PR: https://github.com/exceljs/exceljs/pull/3129",
+    "user": {
+      "login": "mkloubert",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "assignees": [
+      {
+        "login": "mkloubert"
+      }
+    ],
+    "type": {
+      "name": "Bug"
+    }
+  },
+  {
+    "number": 2,
+    "title": "fix: read XML entities and truncated xlsx files correctly, bump to 5.0.1",
+    "html_url": "https://github.com/HardCodeVibes/exceljs/pull/2",
+    "state": "closed",
+    "body": "This PR fixes two bugs when reading xlsx files and prepares version 5.0.1.\n\n### XML entities were decoded twice\n\nThe XML parser already decodes entities like `&amp;`. ExcelJS then decoded them a second time, so the text `R&amp;D` was read as `R&D`. The next save wrote the wrong text into the file.\n\nThis is fixed for:\n\n- string results of formulas\n- string cells (`t=\"str\"`, and `t=\"inlineStr\"` in the streaming reader)\n- worksheet names\n\n### The streaming reader could wait forever\n\nWhen an xlsx file was cut off, for example after a broken upload, `WorkbookReader` could wait forever. Now it fails with the error `FILE_ENDED`. It also removes its temp files after an error or when the caller stops early.\n\n### Other changes\n\n- `engines.node` is now `>=18`. The old value `>=8.3.0` was wrong, because the current dependencies do not load on Node.js 14 or older.\n- A new CI job installs the package on Node.js 18 and 20 and runs a small test.\n- The release script tags a prerelease as `latest` on npm only if it is the highest version and there is no stable version yet.\n- The version is now 5.0.1.\n\n## Please note\n\n- **Changed behavior:** Text that really contains `&amp;`, `&lt;` and so on now stays as it is. Code that relied on the second decoding must decode the text itself.\n- The internal function `utils.xmlDecode` was removed, because nothing uses it anymore.\n\n## Test plan\n\n- New tests for the XML entities: load, load and save again, and streaming\n- New tests for cut-off files and for removing the temp files\n- New tests for the order of prerelease versions\n- Unit tests (893), integration tests (208, also with the ES5 build) and the end-to-end test pass locally\n- The new CI test passes locally on Node.js 18, 20 and 22\n- The browser tests were not run locally\n\n## Credits\n\nThe first fix is based on exceljs/exceljs#3136. The bug was reported in exceljs/exceljs#3135.",
+    "user": {
+      "login": "mkloubert",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "assignees": [
+      {
+        "login": "mkloubert"
+      }
+    ],
+    "type": null,
+    "pull_request": {
+      "html_url": "https://github.com/HardCodeVibes/exceljs/pull/2"
+    }
+  },
+  {
+    "number": 1,
+    "title": "[BUG] Loading an XLSX decodes XML entities twice in cached string formula results",
+    "html_url": "https://github.com/HardCodeVibes/exceljs/issues/1",
+    "state": "closed",
+    "body": "Original posted by: @mathanssen in https://github.com/exceljs/exceljs/issues/3135\n\nOriginal PR by: @batuhan-demir in https://github.com/exceljs/exceljs/pull/3136",
+    "user": {
+      "login": "mkloubert",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "assignees": [
+      {
+        "login": "mkloubert"
+      }
+    ],
+    "type": {
+      "name": "Bug"
+    }
+  }
+]

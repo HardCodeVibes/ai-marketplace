@@ -1,0 +1,90 @@
+[
+  {
+    "number": 13,
+    "title": "fix: read hyperlinks that are shared by a range of cells (#11)",
+    "html_url": "https://github.com/HardCodeVibes/exceljs/pull/13",
+    "state": "closed",
+    "merged_at": "2026-12-26T21:17:31Z",
+    "merge_commit_sha": "7e3d268d0651e73c3519d0dceec2ec19b1e46335",
+    "user": {
+      "login": "mkloubert",
+      "type": "User"
+    },
+    "head": {
+      "ref": "fix/11-hyperlink-range",
+      "sha": "ee8dadde2ab7431a7b137ea74b05b74c5f2e3115",
+      "repo": {
+        "full_name": "HardCodeVibes/exceljs"
+      }
+    },
+    "base": {
+      "ref": "hcv-main"
+    }
+  },
+  {
+    "number": 6,
+    "title": "fix: write streamed worksheet elements in schema order (#5)",
+    "html_url": "https://github.com/HardCodeVibes/exceljs/pull/6",
+    "state": "closed",
+    "merged_at": "2026-12-26T20:35:18Z",
+    "merge_commit_sha": "28a6d033fbaa20bd4b5e9896016d97c692759f7a",
+    "user": {
+      "login": "mkloubert",
+      "type": "User"
+    },
+    "head": {
+      "ref": "fix/5-worksheet-element-order",
+      "sha": "be64c20939e688ce4a830ddd363ecd19ea6b9d7c",
+      "repo": {
+        "full_name": "HardCodeVibes/exceljs"
+      }
+    },
+    "base": {
+      "ref": "hcv-main"
+    }
+  },
+  {
+    "number": 4,
+    "title": "fix: keep literal _xHHHH_ texts and control characters in xlsx files",
+    "html_url": "https://github.com/HardCodeVibes/exceljs/pull/4",
+    "state": "closed",
+    "merged_at": "2026-12-26T20:03:32Z",
+    "merge_commit_sha": "d83e66a4f5f85226214a6ec1710f92c1c633c2db",
+    "user": {
+      "login": "mkloubert",
+      "type": "User"
+    },
+    "head": {
+      "ref": "fix/3-escape-xstring",
+      "sha": "9187de326ff0f92e7a12fc21a797cfb4d4f77f5f",
+      "repo": {
+        "full_name": "HardCodeVibes/exceljs"
+      }
+    },
+    "base": {
+      "ref": "hcv-main"
+    }
+  },
+  {
+    "number": 2,
+    "title": "fix: read XML entities and truncated xlsx files correctly, bump to 5.0.1",
+    "html_url": "https://github.com/HardCodeVibes/exceljs/pull/2",
+    "state": "closed",
+    "merged_at": "2026-12-26T19:10:03Z",
+    "merge_commit_sha": "4fd7f1db5ddc75a73111b31342a14839dfd5adeb",
+    "user": {
+      "login": "mkloubert",
+      "type": "User"
+    },
+    "head": {
+      "ref": "fix/1-double-xml-decode",
+      "sha": "721a679aee98cf827bc7cf5645d647c2d7b04765",
+      "repo": {
+        "full_name": "HardCodeVibes/exceljs"
+      }
+    },
+    "base": {
+      "ref": "hcv-main"
+    }
+  }
+]

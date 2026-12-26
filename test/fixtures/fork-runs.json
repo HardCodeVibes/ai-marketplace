@@ -1,0 +1,20 @@
+{
+  "workflow_runs": [
+    {
+      "id": 52010134950,
+      "name": "Release",
+      "head_branch": "v5.0.4",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/HardCodeVibes/exceljs/actions/runs/52010134950"
+    },
+    {
+      "id": 52009984680,
+      "name": "Tests",
+      "head_branch": "hcv-main",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/HardCodeVibes/exceljs/actions/runs/52009984680"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+# ai-marketplace
+
+This repository is a plugin marketplace for AI agents. Its name is `hardcodevibes`.
+
+## Rules
+
+- Write all content in Simple English: short sentences, common words, active voice.
+- Git is read-only. You may run commands such as `status`, `log` and `diff`. Never run commands such as
+  `add`, `commit`, `push`, `tag` or `config`. The maintainer runs them. Only tests may create their own
+  repository in a temporary folder.
+- No GitHub token. Send only anonymous GET requests to GitHub.
+- Use no npm packages. Node.js 24 is enough.
+- Start every `.mjs` file with these lines:
+
+  ```js
+  // Copyright 2026 Marcel Joachim Kloubert <marcel@kloubert.dev>
+  // Licensed under the MIT License. See LICENSE in the project root for details.
+  // SPDX-License-Identifier: MIT
+  ```
+
+- When you change a plugin, raise the version in both manifests: `.claude-plugin/plugin.json` and
+  `plugin.json`. Both have the same value. The catalogs have no version.
+- Tests never use the network.
+
+## Tests
+
+Run these commands in the root of the repository:
+
+```sh
+node --test "test/**/*.test.mjs"
+claude plugin validate .
+claude plugin validate ./plugins/exceljs-tools
+```
+
+`test/marketplace.test.mjs` expects the version number. Change it there, too.

@@ -1,0 +1,16 @@
+{
+  "name": "exceljs-tools",
+  "version": "0.1.0",
+  "description": "Tools for the fork HardCodeVibes/exceljs: review an issue of exceljs/exceljs and release the fix.",
+  "author": {
+    "name": "Marcel Joachim Kloubert"
+  },
+  "homepage": "https://github.com/HardCodeVibes/ai-marketplace#readme",
+  "repository": "https://github.com/HardCodeVibes/ai-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "exceljs",
+    "bug-review",
+    "github"
+  ]
+}
