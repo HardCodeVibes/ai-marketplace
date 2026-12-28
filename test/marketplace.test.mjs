@@ -12,11 +12,14 @@ const json = (path) => JSON.parse(text(path));
 
 const CLAUDE = '.claude-plugin/marketplace.json';
 const CODEX = '.agents/plugins/marketplace.json';
-const MANIFESTS = [
-  'plugins/exceljs-tools/.claude-plugin/plugin.json',
-  'plugins/exceljs-tools/plugin.json',
+const PLUGINS = ['exceljs-tools', 'asocialmedia-tools'];
+const manifestsOf = (name) => [
+  `plugins/${name}/.claude-plugin/plugin.json`,
+  `plugins/${name}/plugin.json`,
 ];
-const PATHS = { [CLAUDE]: 'plugins/exceljs-tools', [CODEX]: './plugins/exceljs-tools' };
+const MANIFESTS = PLUGINS.flatMap(manifestsOf);
+// The path of a source in each catalog, before the name of the plugin.
+const PATHS = { [CLAUDE]: 'plugins/', [CODEX]: './plugins/' };
 
 describe('marketplace', () => {
   test('both catalogs have the same name and plugins', () => {
@@ -24,7 +27,7 @@ describe('marketplace', () => {
     assert.equal(claude.name, 'hardcodevibes');
     assert.equal(codex.name, 'hardcodevibes');
     const names = (catalog) => catalog.plugins.map((plugin) => plugin.name);
-    assert.deepEqual(names(claude), ['exceljs-tools']);
+    assert.deepEqual(names(claude), PLUGINS);
     assert.deepEqual(names(codex), names(claude));
   });
 
@@ -34,7 +37,7 @@ describe('marketplace', () => {
         assert.deepEqual(plugin.source, {
           source: 'git-subdir',
           url: 'https://github.com/HardCodeVibes/ai-marketplace.git',
-          path,
+          path: `${path}${plugin.name}`,
           ref: 'main',
         });
         assert.ok(statSync(new URL(plugin.source.path, root)).isDirectory());
@@ -54,17 +57,19 @@ describe('marketplace', () => {
   });
 
   test('both manifests have the same name, version, author and license', () => {
-    for (const file of MANIFESTS) {
-      const manifest = json(file);
-      assert.equal(manifest.name, 'exceljs-tools', file);
-      assert.equal(manifest.version, '0.1.0', file);
-      assert.deepEqual(manifest.author, { name: 'Marcel Joachim Kloubert' }, file);
-      assert.equal(manifest.license, 'MIT', file);
+    for (const name of PLUGINS) {
+      for (const file of manifestsOf(name)) {
+        const manifest = json(file);
+        assert.equal(manifest.name, name, file);
+        assert.equal(manifest.version, '0.1.0', file);
+        assert.deepEqual(manifest.author, { name: 'Marcel Joachim Kloubert' }, file);
+        assert.equal(manifest.license, 'MIT', file);
+      }
+      assert.equal(
+        json(`plugins/${name}/plugin.json`).$schema,
+        'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
+      );
     }
-    assert.equal(
-      json('plugins/exceljs-tools/plugin.json').$schema,
-      'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
-    );
   });
 
   test('the JSON files have no email address', () => {

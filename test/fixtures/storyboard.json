@@ -1,0 +1,150 @@
+{
+  "tag": "v1.5.0",
+  "scenes": [
+    {
+      "type": "hook",
+      "seconds": 4,
+      "background": "blue",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Does our checkout still work?",
+          "at": 0
+        },
+        {
+          "side": "right",
+          "text": "I ask my agent.",
+          "at": 1.4
+        }
+      ]
+    },
+    {
+      "type": "logo",
+      "seconds": 3,
+      "text": "AI agents, safely at work in your VS Code."
+    },
+    {
+      "type": "card",
+      "seconds": 4,
+      "background": "orange",
+      "title": [
+        "Read it",
+        "first."
+      ],
+      "text": "Your agent suggests. You decide.",
+      "picture": "checklist"
+    },
+    {
+      "type": "clip",
+      "recording": "shop",
+      "label": "API tools",
+      "parts": [
+        {
+          "from": 1,
+          "to": 7,
+          "speed": 1
+        },
+        {
+          "from": 9,
+          "to": 15,
+          "speed": 1
+        }
+      ],
+      "camera": [
+        {
+          "at": 1,
+          "x": 480,
+          "y": 270,
+          "zoom": 1
+        },
+        {
+          "at": 9,
+          "x": 700,
+          "y": 400,
+          "zoom": 1.6
+        }
+      ],
+      "captions": [
+        {
+          "at": 1,
+          "text": "Ask in plain words."
+        },
+        {
+          "at": 9,
+          "text": "See each step before it runs."
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "seconds": 4,
+      "background": "green",
+      "title": [
+        "Run it",
+        "once."
+      ],
+      "text": "Nothing starts without your click.",
+      "picture": {
+        "svg": "<g transform=\"rotate(5)\"><rect x=\"20\" y=\"20\" width=\"500\" height=\"200\" rx=\"20\" fill=\"#fff\"/></g><circle cx=\"270\" cy=\"400\" r=\"80\" fill=\"#101014\"/>"
+      }
+    },
+    {
+      "type": "clip",
+      "recording": "shop",
+      "label": "Run request",
+      "parts": [
+        {
+          "from": 16,
+          "to": 28,
+          "speed": 1.2
+        }
+      ],
+      "camera": [
+        {
+          "at": 16,
+          "x": 480,
+          "y": 270,
+          "zoom": 1
+        }
+      ],
+      "captions": [
+        {
+          "at": 16,
+          "text": "You allow one run."
+        }
+      ]
+    },
+    {
+      "type": "clip",
+      "recording": "shop",
+      "label": "Result",
+      "parts": [
+        {
+          "from": 30,
+          "to": 38,
+          "speed": 1
+        }
+      ],
+      "camera": [
+        {
+          "at": 30,
+          "x": 480,
+          "y": 270,
+          "zoom": 1.4
+        }
+      ],
+      "captions": [
+        {
+          "at": 30,
+          "text": "The checkout works."
+        }
+      ]
+    },
+    {
+      "type": "end",
+      "seconds": 5,
+      "text": "Free and open source.",
+      "replayed": true
+    }
+  ]
+}

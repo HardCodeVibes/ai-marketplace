@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "asocialmedia-tools",
+  "version": "0.1.0",
+  "description": "Social media tools of HardCodeVibes: write posts and record a short video about a release of AI ToolBelt.",
+  "author": {
+    "name": "Marcel Joachim Kloubert"
+  },
+  "homepage": "https://github.com/HardCodeVibes/ai-marketplace#readme",
+  "repository": "https://github.com/HardCodeVibes/ai-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "social-media",
+    "linkedin",
+    "bluesky",
+    "mastodon",
+    "vscode-aitoolbelt"
+  ]
+}

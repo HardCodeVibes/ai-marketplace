@@ -1,18 +1,23 @@
 # ai-marketplace
 
-This is the plugin marketplace `hardcodevibes` for AI agents. It has one plugin: `exceljs-tools`.
-Its skill `exceljs-bug-review` takes an issue of [exceljs/exceljs](https://github.com/exceljs/exceljs) from the
-review to a released fix in the fork [HardCodeVibes/exceljs](https://github.com/HardCodeVibes/exceljs).
+This is the plugin marketplace `hardcodevibes` for AI agents. It has two plugins:
+
+- `exceljs-tools`: its skill `exceljs-bug-review` takes an issue of
+  [exceljs/exceljs](https://github.com/exceljs/exceljs) from the review to a released fix in the fork
+  [HardCodeVibes/exceljs](https://github.com/HardCodeVibes/exceljs).
+- `asocialmedia-tools`: its skill `write-aitoolbelt-posts` writes posts and records a short video about a release
+  of [AI ToolBelt](https://hardcodevibes.github.io/vscode-aitoolbelt/). It posts nothing.
 
 ## Install in Claude Code
 
-Add the marketplace in one of these four ways. Then install the plugin.
+Add the marketplace in one of these four ways. Then install the plugins that you want.
 
 ### 1. owner/repo
 
 ```text
 /plugin marketplace add HardCodeVibes/ai-marketplace
 /plugin install exceljs-tools@hardcodevibes
+/plugin install asocialmedia-tools@hardcodevibes
 ```
 
 ### 2. SSH
@@ -20,6 +25,7 @@ Add the marketplace in one of these four ways. Then install the plugin.
 ```text
 /plugin marketplace add git@github.com:HardCodeVibes/ai-marketplace.git
 /plugin install exceljs-tools@hardcodevibes
+/plugin install asocialmedia-tools@hardcodevibes
 ```
 
 ### 3. URL
@@ -27,6 +33,7 @@ Add the marketplace in one of these four ways. Then install the plugin.
 ```text
 /plugin marketplace add https://raw.githubusercontent.com/HardCodeVibes/ai-marketplace/main/.claude-plugin/marketplace.json
 /plugin install exceljs-tools@hardcodevibes
+/plugin install asocialmedia-tools@hardcodevibes
 ```
 
 ### 4. Folder
@@ -36,10 +43,11 @@ Use the path of your copy of this repository.
 ```text
 /plugin marketplace add /workspace/ai-marketplace
 /plugin install exceljs-tools@hardcodevibes
+/plugin install asocialmedia-tools@hardcodevibes
 ```
 
-**Note:** The folder way also installs the plugin from GitHub (branch `main`), not from your folder. So you do
-not see local changes. See [Work on the plugin](#work-on-the-plugin).
+**Note:** The folder way also installs the plugins from GitHub (branch `main`), not from your folder. So you do
+not see local changes. See [Work on a plugin](#work-on-a-plugin).
 
 ## Update
 
@@ -48,6 +56,7 @@ Run these commands in a terminal. Then start Claude Code again.
 ```sh
 claude plugin marketplace update hardcodevibes
 claude plugin update exceljs-tools@hardcodevibes
+claude plugin update asocialmedia-tools@hardcodevibes
 ```
 
 ## Codex
@@ -56,8 +65,10 @@ claude plugin update exceljs-tools@hardcodevibes
 codex plugin marketplace add HardCodeVibes/ai-marketplace
 ```
 
-Then install `exceljs-tools`: in Codex CLI, enter `/plugins` to open the plugin browser. In the ChatGPT desktop
+Then install `exceljs-tools` or `asocialmedia-tools`: in Codex CLI, enter `/plugins` to open the plugin browser. In the ChatGPT desktop
 app, use the Plugins Directory. Start a new session after that.
+
+The skill `write-aitoolbelt-posts` was not tested in Codex.
 
 ## opencode and other agents
 
@@ -67,7 +78,10 @@ this repository:
 ```sh
 mkdir -p ~/.claude/skills
 cp -R plugins/exceljs-tools/skills/exceljs-bug-review ~/.claude/skills/
+cp -R plugins/asocialmedia-tools/skills/write-aitoolbelt-posts ~/.claude/skills/
 ```
+
+The skill `write-aitoolbelt-posts` was not tested in opencode or in other agents.
 
 For an update, delete the copy and copy the folder again. Other agents with the Agent Skills format can use the
 same folder in their own skills folder.
@@ -75,9 +89,9 @@ same folder in their own skills folder.
 Do not use the copy and the plugin together on one computer. Claude Code reads the same folder and then shows the
 skill twice.
 
-## Work on the plugin
+## Work on a plugin
 
-Start Claude Code with the plugin from your folder:
+Start Claude Code with a plugin from your folder. For `asocialmedia-tools`, change the name at the end:
 
 ```sh
 claude --plugin-dir /workspace/ai-marketplace/plugins/exceljs-tools
@@ -89,7 +103,7 @@ Run the tests in the root of this repository:
 node --test "test/**/*.test.mjs"
 ```
 
-## Use the skill
+## Use exceljs-bug-review
 
 ```text
 /exceljs-tools:exceljs-bug-review 3112
@@ -175,6 +189,61 @@ Do not run an SSH agent on your computer, or remove its keys with `ssh-add -D`.
 
 **Note:** These steps stop normal use by git. They do not fully block a program in the container that wants your
 login. For that, use a computer or container without your GitHub login.
+
+## Use write-aitoolbelt-posts
+
+The skill makes what you need to announce a release of AI ToolBelt: posts for LinkedIn, Bluesky and Mastodon, and one
+silent video of 45 to 60 seconds. **It posts nothing.** It has no login. You post the texts yourself.
+
+You can call it in three ways:
+
+```text
+/asocialmedia-tools:write-aitoolbelt-posts
+/asocialmedia-tools:write-aitoolbelt-posts v1.4.0
+/asocialmedia-tools:write-aitoolbelt-posts v1.4.0 v1.5.0
+```
+
+| Values | Changes |
+| --- | --- |
+| none | From the git tag before the newest one to the newest tag |
+| one | From this tag to the newest tag |
+| two | From the first tag to the second tag |
+
+In Codex and opencode, ask the agent: "Use the skill write-aitoolbelt-posts with v1.4.0 v1.5.0."
+
+### Result
+
+Each call makes a new folder in `/workspace/.aitools/social-media/vscode-aitoolbelt/`. Its name has the date, the time
+and the two tags. The time is the time of the container, often UTC. Without `/workspace/.aitools`, the agent asks you for a folder.
+
+| File | Content |
+| --- | --- |
+| `LINKED-IN.md`, `BLUE-SKY.md`, `MASTODON.md` | The text to paste |
+| `VIDEO.mp4` | The video |
+| `ALT-TEXT.md` | What the video shows |
+| `facts.md` | The chosen changes with their proof, and the changes that were left out |
+
+The folder also has `storyboard.json`, the plan of the video. When nobody can see the changes, or the video fails, you
+get the posts and `facts.md`, but no video.
+
+The dialog of the agent in the video is replayed. No real agent is recorded.
+
+### Requirements
+
+- The project AI ToolBelt in `/workspace/vscode-aitoolbelt`, with its git tags. The skill needs this folder. It only
+  reads it.
+- Node.js 24, git and npm
+- For the video: a Linux container that is based on Debian, and tag v1.1.0 or newer
+- About 2.5 GB of free space for the cache in `~/.cache/aitoolbelt-posts` and `~/.cache/aitoolbelt-demos`. This size was
+  measured with one version of AI ToolBelt. Each other version adds a copy of about 0.5 GB.
+
+The folders and the limits are in
+[config.json](plugins/asocialmedia-tools/skills/write-aitoolbelt-posts/config.json).
+
+### What goes to the internet
+
+The script of the skill never sends a post. For the video it downloads tools: npm packages, the VS Code server,
+browsers and Debian packages. The setup accepts the license terms of the VS Code server for you.
 
 ## License
 

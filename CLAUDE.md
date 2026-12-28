@@ -30,6 +30,16 @@ Run these commands in the root of the repository:
 node --test "test/**/*.test.mjs"
 claude plugin validate .
 claude plugin validate ./plugins/exceljs-tools
+claude plugin validate ./plugins/asocialmedia-tools
 ```
 
 `test/marketplace.test.mjs` expects the version number. Change it there, too.
+
+## asocialmedia-tools
+
+The recorder (`recorder/run.ts` and `scripts/lib/recorder.mjs`) and the film of `write-aitoolbelt-posts` depend on
+`scripts/demos` of the project vscode-aitoolbelt. When that folder changes, check that `setup`, `record` and `render`
+still work.
+
+The end card in `film/film.js` has its own copy of the address of AI ToolBelt and of the name HardCodeVibes. Change it
+together with `config.json`.

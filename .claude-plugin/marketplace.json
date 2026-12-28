@@ -19,6 +19,21 @@
       },
       "license": "MIT",
       "category": "productivity"
+    },
+    {
+      "name": "asocialmedia-tools",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/HardCodeVibes/ai-marketplace.git",
+        "path": "plugins/asocialmedia-tools",
+        "ref": "main"
+      },
+      "description": "Social media tools of HardCodeVibes: write posts and record a short video about a release of AI ToolBelt.",
+      "author": {
+        "name": "Marcel Joachim Kloubert"
+      },
+      "license": "MIT",
+      "category": "productivity"
     }
   ]
 }

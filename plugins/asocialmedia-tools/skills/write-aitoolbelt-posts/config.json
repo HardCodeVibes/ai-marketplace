@@ -1,0 +1,18 @@
+{
+  "repoDir": "/workspace/vscode-aitoolbelt",
+  "aitoolsDir": "/workspace/.aitools",
+  "sessionPath": "social-media/vscode-aitoolbelt",
+  "cacheDir": "~/.cache/aitoolbelt-posts",
+  "demosDir": "~/.cache/aitoolbelt-demos",
+  "oldestVideoTag": "v1.1.0",
+  "productUrl": "https://hardcodevibes.github.io/vscode-aitoolbelt/",
+  "projectUrl": "https://hardcodevibes.github.io/",
+  "projectName": "HardCodeVibes",
+  "posts": {
+    "linkedin": { "max": 3000, "aimMin": 600, "aimMax": 1200, "firstParagraph": 140 },
+    "bluesky": { "max": 300 },
+    "mastodon": { "max": 500, "linkLength": 23 },
+    "altText": { "max": 1500 }
+  },
+  "hashtags": ["#OpenSource", "#VSCode", "#ClaudeCode", "#VibeCoding", "#HardCodeVibes"]
+}
