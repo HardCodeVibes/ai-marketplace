@@ -43,3 +43,7 @@ still work.
 
 The end card in `film/film.js` has its own copy of the address of AI ToolBelt and of the name HardCodeVibes. Change it
 together with `config.json`.
+
+`write-exceljs-posts` has its own copies of `base.mjs`, `session.mjs`, `lock.mjs` and `texts.mjs`, because each skill folder must work alone.
+When you fix a bug in one copy, check the other one. It also uses the browser and the system libraries in the cache of AI ToolBelt
+(`demosDir` in `config.json`). When the original exceljs has a new stable release, change `originalVersion` in `config.json`.

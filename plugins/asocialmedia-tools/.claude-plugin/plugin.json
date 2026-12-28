@@ -1,7 +1,7 @@
 {
   "name": "asocialmedia-tools",
-  "version": "0.2.0",
-  "description": "Social media tools of HardCodeVibes: write posts and record a short video about a release of AI ToolBelt.",
+  "version": "0.3.0",
+  "description": "Social media tools of HardCodeVibes: write posts about a release of AI ToolBelt or exceljs, with a short video or a before/after picture.",
   "author": {
     "name": "Marcel Joachim Kloubert"
   },
@@ -13,6 +13,7 @@
     "linkedin",
     "bluesky",
     "mastodon",
-    "vscode-aitoolbelt"
+    "vscode-aitoolbelt",
+    "exceljs"
   ]
 }

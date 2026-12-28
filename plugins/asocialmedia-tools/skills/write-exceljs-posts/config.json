@@ -1,0 +1,22 @@
+{
+  "repoDir": "/workspace/exceljs",
+  "aitoolsDir": "/workspace/.aitools",
+  "sessionPath": "social-media/exceljs",
+  "cacheDir": "~/.cache/exceljs-posts",
+  "demosDir": "~/.cache/aitoolbelt-demos",
+  "browsersDir": "~/.cache/ms-playwright",
+  "registryUrl": "https://registry.npmjs.org/",
+  "originalPackage": "exceljs",
+  "originalVersion": "4.4.0",
+  "forkPackage": "@hardcodevibes/exceljs",
+  "productUrl": "https://github.com/HardCodeVibes/exceljs",
+  "projectUrl": "https://hardcodevibes.github.io/",
+  "projectName": "HardCodeVibes",
+  "posts": {
+    "linkedin": { "max": 3000, "aimMin": 600, "aimMax": 1200, "firstParagraph": 140 },
+    "bluesky": { "max": 300 },
+    "mastodon": { "max": 500, "linkLength": 23 },
+    "altText": { "max": 1500 }
+  },
+  "hashtags": ["#OpenSource", "#NodeJS", "#Excel", "#VibeCoding", "#HardCodeVibes"]
+}

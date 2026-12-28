@@ -5,8 +5,11 @@ This is the plugin marketplace `hardcodevibes` for AI agents. It has two plugins
 - `exceljs-tools`: its skill `exceljs-bug-review` takes an issue of
   [exceljs/exceljs](https://github.com/exceljs/exceljs) from the review to a released fix in the fork
   [HardCodeVibes/exceljs](https://github.com/HardCodeVibes/exceljs).
-- `asocialmedia-tools`: its skill `write-aitoolbelt-posts` writes posts and records a short video about a release
-  of [AI ToolBelt](https://hardcodevibes.github.io/vscode-aitoolbelt/). It posts nothing.
+- `asocialmedia-tools` has two skills. They post nothing.
+  - `write-aitoolbelt-posts` writes posts and records a short video about a release of
+    [AI ToolBelt](https://hardcodevibes.github.io/vscode-aitoolbelt/).
+  - `write-exceljs-posts` writes posts and makes a before/after picture about a release of the fork
+    [HardCodeVibes/exceljs](https://github.com/HardCodeVibes/exceljs).
 
 ## Install in Claude Code
 
@@ -68,7 +71,7 @@ codex plugin marketplace add HardCodeVibes/ai-marketplace
 Then install `exceljs-tools` or `asocialmedia-tools`: in Codex CLI, enter `/plugins` to open the plugin browser. In the ChatGPT desktop
 app, use the Plugins Directory. Start a new session after that.
 
-The skill `write-aitoolbelt-posts` was not tested in Codex.
+The skills `write-aitoolbelt-posts` and `write-exceljs-posts` were not tested in Codex.
 
 ## opencode and other agents
 
@@ -79,9 +82,10 @@ this repository:
 mkdir -p ~/.claude/skills
 cp -R plugins/exceljs-tools/skills/exceljs-bug-review ~/.claude/skills/
 cp -R plugins/asocialmedia-tools/skills/write-aitoolbelt-posts ~/.claude/skills/
+cp -R plugins/asocialmedia-tools/skills/write-exceljs-posts ~/.claude/skills/
 ```
 
-The skill `write-aitoolbelt-posts` was not tested in opencode or in other agents.
+The skills `write-aitoolbelt-posts` and `write-exceljs-posts` were not tested in opencode or in other agents.
 
 For an update, delete the copy and copy the folder again. Other agents with the Agent Skills format can use the
 same folder in their own skills folder.
@@ -244,6 +248,53 @@ The folders and the limits are in
 
 The script of the skill never sends a post. For the video it downloads tools: npm packages, the VS Code server,
 browsers and Debian packages. The setup accepts the license terms of the VS Code server for you.
+
+## Use write-exceljs-posts
+
+The skill makes what you need to announce a release of the fork HardCodeVibes/exceljs: posts for LinkedIn, Bluesky and Mastodon, and one
+before/after picture. **It posts nothing.** It has no login. You post the texts yourself.
+
+```text
+/asocialmedia-tools:write-exceljs-posts
+/asocialmedia-tools:write-exceljs-posts v5.0.1
+/asocialmedia-tools:write-exceljs-posts v5.0.1 v5.0.2
+```
+
+The values work as for `write-aitoolbelt-posts`. A tag such as `v5.0.0-rc0` counts only when you name it.
+
+In Codex and opencode, ask the agent: "Use the skill write-exceljs-posts with v5.0.1 v5.0.2."
+
+The picture shows a few lines of code and what they print with the original exceljs and with the fork. The skill runs this code with the published
+npm packages, so the output is real. When only the fork had a problem, the picture compares two versions of the fork.
+
+### Result
+
+Each call makes a new folder in `/workspace/.aitools/social-media/exceljs/`.
+
+| File | Content |
+| --- | --- |
+| `LINKED-IN.md`, `BLUE-SKY.md`, `MASTODON.md` | The text to paste |
+| `<YYYYMMDDhhmmss>_exceljs.png` | The picture, 2160 x 2700 pixels |
+| `ALT-TEXT.md` | What the picture shows |
+| `facts.md` | The chosen changes with their proof, and the changes that were left out |
+| `demo.cjs`, `result.json`, `picture.json` | The program behind the picture, its measured output, and the title |
+
+When a version is not on npm, or no change shows a difference, you get the posts and `facts.md`, but no picture.
+
+### Requirements
+
+- The fork in `/workspace/exceljs`, with its git tags. The skill only reads it.
+- Node.js 24, git and npm
+- For the picture: a headless Chromium with its system libraries. The skill uses the one of `write-aitoolbelt-posts` when it is there. Else it
+  installs the browser, but not the libraries. The command `setup` of `write-aitoolbelt-posts` installs both.
+
+The folders and the limits are in
+[config.json](plugins/asocialmedia-tools/skills/write-exceljs-posts/config.json).
+
+### What goes to the internet
+
+The skill reads the npm registry and installs exceljs and the fork from npm into `~/.cache/exceljs-posts`. Scripts of these packages do not run. It
+downloads a browser only when there is none.
 
 ## License
 

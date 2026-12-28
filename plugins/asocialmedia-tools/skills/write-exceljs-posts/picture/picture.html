@@ -1,0 +1,96 @@
+<!doctype html>
+<!--
+  Copyright 2026 Marcel Joachim Kloubert <marcel@kloubert.dev>
+  Licensed under the MIT License. See LICENSE in the project root for details.
+  SPDX-License-Identifier: MIT
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Before and after</title>
+    <style>
+      @font-face { font-family: Archivo; src: url(fonts/archivo.woff2); font-weight: 100 900; font-stretch: 62% 125%; }
+      @font-face { font-family: Inter; src: url(fonts/inter.woff2); font-weight: 100 900; }
+      @font-face { font-family: Mono; src: url(fonts/jetbrains-mono.woff2); }
+      * { box-sizing: border-box; margin: 0; }
+      html, body { width: 1080px; height: 1350px; overflow: hidden; }
+      body {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 56px 56px 48px;
+        font-family: Inter;
+        color: #101014;
+        background:
+          linear-gradient(#10101412 1px, transparent 1px) 0 -1px / 90px 90px,
+          linear-gradient(90deg, #10101412 1px, transparent 1px) -1px 0 / 90px 90px,
+          #f2f1ee;
+      }
+      #title { font: 800 68px/1.05 Archivo; font-stretch: 115%; letter-spacing: -0.03em; white-space: pre; }
+      .box { border-radius: 20px; padding: 20px 34px; }
+      .lines { font: 31px/42px Mono; font-variant-ligatures: none; white-space: pre; }
+      .lines div { min-height: 42px; }
+      /* A short result is the message of the picture, so it gets more room. */
+      .big .box > .lines { font-size: 56px; line-height: 72px; }
+      .dark { background: #101014; color: #fff; }
+      #code { padding: 26px 34px; }
+      #before { background: #fff; box-shadow: inset 0 0 0 4px #ff5c39; }
+      #after { box-shadow: inset 0 0 0 4px #00d68f; }
+      .head { display: flex; align-items: center; gap: 18px; margin-bottom: 8px; font-size: 27px; font-weight: 600; }
+      .tag { padding: 5px 16px; border-radius: 9px; color: #101014; font: 700 25px Archivo; font-stretch: 112%; }
+      #before .tag { background: #ff5c39; }
+      #after .tag { background: #00d68f; }
+      .tag span { font-family: Mono; }
+      #foot { display: flex; align-items: center; justify-content: space-between; font-size: 27px; font-weight: 600; }
+      #address { padding: 14px 24px; border-radius: 12px; background: #2d81ff; color: #fff; font-size: 32px; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <div id="title"></div>
+    <div id="code" class="box dark lines"></div>
+    <div id="before" class="box">
+      <div class="head"><div class="tag"><span>✗</span> BEFORE</div><div class="label"></div></div>
+      <div class="lines"></div>
+    </div>
+    <div id="after" class="box dark">
+      <div class="head"><div class="tag"><span>✓</span> AFTER</div><div class="label"></div></div>
+      <div class="lines"></div>
+    </div>
+    <div id="foot"><div id="address"></div><div id="project"></div></div>
+    <script src="data.js"></script>
+    <script>
+      // Texts go into the page only with textContent.
+      const { data } = window;
+      const find = (selector) => document.querySelector(selector);
+      const addLines = (parent, lines) => {
+        for (const line of lines) {
+          const element = document.createElement('div');
+          element.textContent = line;
+          parent.append(element);
+        }
+      };
+      addLines(find('#title'), data.title);
+      addLines(find('#code'), data.code);
+      for (const name of ['before', 'after']) {
+        find(`#${name} .label`).textContent = data[name].label;
+        addLines(find(`#${name} .lines`), data[name].rows);
+      }
+      const rows = [data.before.rows, data.after.rows];
+      const isShort = rows.every((lines) => lines.length <= 2 && lines.every((line) => line.length <= 24));
+      document.body.classList.toggle('big', isShort);
+      find('#address').textContent = data.address;
+      find('#project').textContent = data.project;
+
+      // The state says if everything is drawn, and which parts are too large.
+      const PARTS = ['title', 'code', 'before', 'after', 'foot'];
+      const room = document.body.clientWidth - 2 * 56;
+      const isWide = (element) => element.scrollWidth > element.clientWidth || element.offsetWidth > room;
+      const fonts = ['800 68px Archivo', '600 27px Inter', '31px Mono'];
+      Promise.all(fonts.map((font) => document.fonts.load(font))).then(() => {
+        const wide = PARTS.filter((id) => [find(`#${id}`), ...document.querySelectorAll(`#${id} *`)].some(isWide));
+        const isHigh = find('#foot').getBoundingClientRect().bottom > 1350 - 47 || find('#title').getBoundingClientRect().top < 55;
+        document.body.dataset.state = [...wide, ...(isHigh ? ['height'] : [])].join(' ') || 'ok';
+      });
+    </script>
+  </body>
+</html>
