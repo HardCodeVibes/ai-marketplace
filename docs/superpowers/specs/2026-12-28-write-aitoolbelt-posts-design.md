@@ -57,7 +57,8 @@ The skill creates one folder for each session:
   LINKED-IN.md      only the text to paste
   BLUE-SKY.md       only the text to paste
   MASTODON.md       only the text to paste
-  VIDEO.mp4         one video for all three networks
+  20261228143005_vscode-aitoolbelt.mp4
+                    one video for all three networks, with the time of its render
   ALT-TEXT.md       description of the video for people who cannot see it
   facts.md          the chosen changes, each with its proof, and what was left out
   storyboard.json   the script of the video
@@ -79,7 +80,7 @@ The skill creates one folder for each session:
 | 4 | Write the three posts. Use the humanizer skill when it is installed. |
 | 5 | Check the tools and install what is missing. |
 | 6 | Record the demo scenes of the chosen changes. |
-| 7 | Write the storyboard, look at still pictures, write the alt text, then render the video. |
+| 7 | Write the storyboard, use the humanizer skill for its texts when it is installed, look at still pictures, write the alt text, then render the video. |
 | 8 | Check all files with the script, and look at the pictures of the finished video. |
 | 9 | Show Marcel the three texts and the path of the video, and ask for wishes. |
 | 10 | Change what Marcel wants, then repeat step 8. |
@@ -93,7 +94,7 @@ The progress is shown in VS Code (hard rule 7). If the video fails, the posts ar
 - With a large range, choose the best two or three of the whole range. The posts may name more in one short sentence.
 - With one big feature, show two or three benefits of it as the parts of the video. They may come from the same recording.
 - With only fixes or other changes that nobody can see, create only short honest posts about the most useful one. There is no
-  VIDEO.mp4, no ALT-TEXT.md and no AI note then. This is a normal result, not an error, and the skill says so to Marcel.
+  video, no ALT-TEXT.md and no AI note then. This is a normal result, not an error, and the skill says so to Marcel.
 
 ## Posts
 

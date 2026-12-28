@@ -20,6 +20,10 @@ const stamp = (date) =>
     two(date.getHours()) + two(date.getMinutes()),
   ].join('-');
 
+// The local time for the name of a file, for example 20261228143005.
+export const fileStamp = (date) =>
+  stamp(date).replaceAll('-', '') + two(date.getSeconds());
+
 async function isFolder(path) {
   try {
     return (await stat(path)).isDirectory();

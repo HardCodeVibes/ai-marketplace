@@ -12,7 +12,8 @@ const json = (path) => JSON.parse(text(path));
 
 const CLAUDE = '.claude-plugin/marketplace.json';
 const CODEX = '.agents/plugins/marketplace.json';
-const PLUGINS = ['exceljs-tools', 'asocialmedia-tools'];
+const VERSIONS = { 'exceljs-tools': '0.1.0', 'asocialmedia-tools': '0.2.0' };
+const PLUGINS = Object.keys(VERSIONS);
 const manifestsOf = (name) => [
   `plugins/${name}/.claude-plugin/plugin.json`,
   `plugins/${name}/plugin.json`,
@@ -61,7 +62,7 @@ describe('marketplace', () => {
       for (const file of manifestsOf(name)) {
         const manifest = json(file);
         assert.equal(manifest.name, name, file);
-        assert.equal(manifest.version, '0.1.0', file);
+        assert.equal(manifest.version, VERSIONS[name], file);
         assert.deepEqual(manifest.author, { name: 'Marcel Joachim Kloubert' }, file);
         assert.equal(manifest.license, 'MIT', file);
       }

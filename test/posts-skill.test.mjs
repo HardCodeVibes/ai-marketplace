@@ -61,6 +61,11 @@ test('SKILL.md has under 300 lines and links the references', () => {
   for (const name of REFERENCES) assert.ok(body.includes('(references/' + name + ')'), name);
 });
 
+test('SKILL.md uses the skill humanizer for the posts, the texts of the video and the alt text', () => {
+  assert.equal(section(body, '### 4. Write the posts').split('`humanizer`').length - 1, 1);
+  assert.equal(section(body, '### 7. Make the video').split('`humanizer`').length - 1, 2);
+});
+
 test('every command block uses a real command with valid arguments, and no command is missing', async (t) => {
   const folder = await mkdtemp(join(tmpdir(), 'posts-skill-'));
   t.after(() => rm(folder, { recursive: true, force: true }));

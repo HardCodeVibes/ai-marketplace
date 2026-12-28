@@ -39,7 +39,7 @@ The last example in this file shows such a post.
 
 ## Typical signs of AI text
 
-Look for these signs in each post, also after the skill humanizer. Write the sentence new when you find one.
+Look for these signs in each post and in the texts of the video, also after the skill humanizer. Write the sentence new when you find one.
 
 - Lists of three where two or four things are true: "fast, simple and safe"
 - "Not only X, but also Y", and "It is not X, it is Y"

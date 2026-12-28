@@ -30,6 +30,8 @@ Words in capital letters are placeholders:
 - FOLDER: the session folder, `folder` of `start`. All files for Marcel go there.
 - REPO: `repoDir` in config.json, next to this file. This is the project AI ToolBelt. Only read it.
 - COPY: the copy of the project in the cache, `copy` of `setup`.
+- VIDEO: the video in FOLDER, `video` of `render`. Its name has the time of the render, for example
+  20261228143005_vscode-aitoolbelt.mp4. A good render deletes the older video.
 
 ## Hard rules
 
@@ -150,7 +152,10 @@ scene shows what your texts say. `clicks` has the exact time and place of each c
 ### 7. Make the video
 
 1. Read [references/storyboard.md](references/storyboard.md) and write FOLDER/storyboard.json.
-2. Look at the film before the render:
+2. If you have the skill `humanizer`, use it for all texts in the video: the messages of the hook, the text of the logo, the cards, the
+   captions and the end. Tell it the limits of characters in storyboard.md. If you do not have it, use the list of signs in posts.md.
+   Then compare each claim with facts.md. Do not copy the texts of the example in storyboard.md.
+3. Look at the film before the render:
 
    ```sh
    node "${CLAUDE_SKILL_DIR}/scripts/posts.mjs" stills FOLDER
@@ -158,10 +163,10 @@ scene shows what your texts say. `clicks` has the exact time and place of each c
 
    Look at `sheet`. The folder `pictures` has each picture in full size. For other moments, add for example `--at 12,14.5`.
    These are seconds in the film. Correct the storyboard until each text, zoom and click is right.
-3. Write FOLDER/ALT-TEXT.md: what the video shows, scene by scene, in a few plain sentences. Mastodon takes at most
+4. Write FOLDER/ALT-TEXT.md: what the video shows, scene by scene, in a few plain sentences. Mastodon takes at most
    1,500 characters. Use the skill `humanizer` for it, too, if
    you have it. Then compare the text with the stills and with facts.md.
-4. Render the video:
+5. Render the video:
 
    ```sh
    node "${CLAUDE_SKILL_DIR}/scripts/posts.mjs" render FOLDER
@@ -190,7 +195,7 @@ scene shows what your texts say. `clicks` has the exact time and place of each c
 
 ### 9. Show the result
 
-Set the task "wishes" to "waiting". Show Marcel the three texts, the path of VIDEO.mp4 and the path of ALT-TEXT.md. Say in short which
+Set the task "wishes" to "waiting". Show Marcel the three texts, the path of VIDEO and the path of ALT-TEXT.md. Say in short which
 changes you chose, what you left out, and what is missing or not tested. Offer a new scene, if you wrote one (see recordings.md).
 Then ask for wishes and end your turn.
 
@@ -209,7 +214,7 @@ Work in the same FOLDER. A wish needs only the steps in its row:
 
 When FOLDER has a good video and the wish changes the video, first copy these files to FOLDER/old with `cp -p`, which keeps their
 times: storyboard.json, facts.md, LINKED-IN.md, BLUE-SKY.md, MASTODON.md and ALT-TEXT.md. If a new recording or the new render fails and you
-cannot repair it, the old VIDEO.mp4 is still there, and it must fit the texts. So bring **all** of these files back together, again with
+cannot repair it, the old video is still there, and it must fit the texts. So bring **all** of these files back together, again with
 `cp -p`. Run `check`, and tell Marcel that the wish did not work and why. After a good render, or after you brought the files back,
 delete FOLDER/old.
 
@@ -223,7 +228,7 @@ FOLDER, the chosen changes, and what is missing or not tested. Marcel posts the 
 - With a large range, choose the best two or three of the whole range. The posts may name more in one short sentence.
 - With one big feature, show two or three benefits of it as the parts of the video. They may come from the same recording.
 - With only fixes or other changes that nobody can see, create only short honest posts about the most useful one. There is no
-  VIDEO.mp4, no ALT-TEXT.md and no AI note then. This is a normal result, not an error, and the skill says so to Marcel.
+  video, no ALT-TEXT.md and no AI note then. This is a normal result, not an error, and the skill says so to Marcel.
 
 Only fixes means no video, also when a person can see the fix.
 
@@ -235,7 +240,7 @@ fails".
 
 - Set the tasks recordings and video to "skipped".
 - Do not run `setup`, `record`, `stills` and `render`.
-- FOLDER has no storyboard.json, no ALT-TEXT.md and no VIDEO.mp4. MASTODON.md has no note about AI.
+- FOLDER has no storyboard.json, no ALT-TEXT.md and no video. MASTODON.md has no note about AI.
 - Run `check`. It then checks only the three posts.
 - Tell Marcel that there is no video, and why.
 

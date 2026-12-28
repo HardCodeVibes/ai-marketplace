@@ -86,11 +86,11 @@ async function stills({ config, run, values, positionals }) {
   });
 }
 
-async function render({ config, run, positionals }) {
+async function render({ config, run, now, positionals }) {
   const folder = await readFolder(positionals, 'render FOLDER');
   return withLock(config, async () => {
     const programs = await findPrograms({ run, config });
-    return renderVideo({ folder, config, programs, run });
+    return renderVideo({ folder, config, programs, run, now });
   });
 }
 

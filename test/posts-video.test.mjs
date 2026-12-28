@@ -4,7 +4,7 @@
 
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { mkdir, mkdtemp, readFile, rm, utimes, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, rm, utimes, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { after, describe, test } from 'node:test';
@@ -22,6 +22,10 @@ const RECORDING = {
   frames: [{ file: '/tmp/shop/00000.jpg', at: 20 }],
   events: [{ t: 2600, type: 'click', x: 100, y: 200 }],
 };
+const NOW = new Date(2026, 11, 28, 9, 5, 7);
+const VIDEO = '20261228090507_vscode-aitoolbelt.mp4';
+const OLD_VIDEO = '20261227180000_vscode-aitoolbelt.mp4';
+const ANY_VIDEO = '<YYYYMMDDhhmmss>_vscode-aitoolbelt.mp4';
 const code = (expected) => (error) => error instanceof PostsError && error.code === expected;
 
 const temps = [];
@@ -68,7 +72,7 @@ async function createContext({ ffmpegCode = 0, screenshot } = {}) {
     return { code: 0, stdout: '', stderr: '' };
   };
   const programs = { ffmpeg: 'ffmpeg', ffprobe: 'ffprobe', montage: 'montage', env: {} };
-  return { folder, config, programs, run, openBrowser, workers: 3, counts, calls };
+  return { folder, config, programs, run, openBrowser, now: () => NOW, workers: 3, counts, calls };
 }
 
 const goodProbe = () => ({
@@ -140,7 +144,7 @@ describe('renderVideo', () => {
   test('draws each picture once and makes the video and its sheet', async () => {
     const context = await createContext();
     const result = await renderVideo(context);
-    assert.equal(result.video, join(context.folder, 'VIDEO.mp4'));
+    assert.equal(result.video, join(context.folder, VIDEO));
     assert.equal(result.seconds, 50);
     assert.equal(await readFile(result.video, 'utf8'), 'new video');
     assert.ok(existsSync(result.sheet));
@@ -149,13 +153,22 @@ describe('renderVideo', () => {
     assert.equal(existsSync(join(context.config.cacheDir, 'work', 'frames')), false);
   });
 
+  test('replaces the old video, also in the same second, and keeps other files', async () => {
+    const context = await createContext();
+    for (const name of [OLD_VIDEO, VIDEO, 'my-own.mp4']) await writeFile(join(context.folder, name), 'old');
+    await renderVideo(context);
+    const names = (await readdir(context.folder)).filter((name) => name.endsWith('.mp4'));
+    assert.deepEqual(names.sort(), [VIDEO, 'my-own.mp4']);
+    assert.equal(await readFile(join(context.folder, VIDEO), 'utf8'), 'new video');
+  });
+
   test('keeps the old video when ffmpeg fails', async () => {
     const context = await createContext({ ffmpegCode: 1 });
-    const video = join(context.folder, 'VIDEO.mp4');
+    const video = join(context.folder, OLD_VIDEO);
     await writeFile(video, 'old video');
     await assert.rejects(renderVideo(context), code('render-failed'));
     assert.equal(await readFile(video, 'utf8'), 'old video');
-    assert.equal(existsSync(join(context.folder, 'VIDEO.new.mp4')), false);
+    assert.deepEqual((await readdir(context.folder)).sort(), [OLD_VIDEO, 'storyboard.json']);
   });
 
   test('keeps the old video and closes all browsers when a picture fails', async () => {
@@ -163,7 +176,7 @@ describe('renderVideo', () => {
       throw new Error('page crashed');
     };
     const context = await createContext({ screenshot });
-    const video = join(context.folder, 'VIDEO.mp4');
+    const video = join(context.folder, OLD_VIDEO);
     await writeFile(video, 'old video');
     await assert.rejects(renderVideo(context), code('render-failed'));
     assert.equal(await readFile(video, 'utf8'), 'old video');
@@ -227,7 +240,7 @@ describe('checkVideo', () => {
   test('names a missing video, but only when there is a storyboard', async () => {
     const context = await createContext();
     const findings = await checkVideo(context.folder, context);
-    assert.deepEqual(findings.map(({ file, rule }) => [file, rule]), [['VIDEO.mp4', 'missing-file']]);
+    assert.deepEqual(findings.map(({ file, rule }) => [file, rule]), [[ANY_VIDEO, 'missing-file']]);
     await rm(join(context.folder, 'storyboard.json'));
     assert.deepEqual(await checkVideo(context.folder, context), []);
   });
@@ -254,7 +267,7 @@ describe('checkVideo', () => {
     const later = new Date(Date.now() + 5000);
     await utimes(join(context.folder, 'storyboard.json'), later, later);
     const [finding] = await outdated();
-    assert.equal(finding.file, 'VIDEO.mp4');
+    assert.equal(finding.file, VIDEO);
     assert.match(finding.message, /render/);
   });
 
@@ -271,7 +284,7 @@ describe('checkVideo', () => {
     const deps = { ...context, write: (chunk) => (output += chunk) };
     assert.equal(await main(['check', context.folder], deps), 0);
     const { problems } = JSON.parse(output);
-    assert.ok(problems.some(({ file, rule }) => file === 'VIDEO.mp4' && rule === 'missing-file'));
+    assert.ok(problems.some(({ file, rule }) => file === ANY_VIDEO && rule === 'missing-file'));
   });
 });
 

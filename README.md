@@ -219,7 +219,7 @@ and the two tags. The time is the time of the container, often UTC. Without `/wo
 | File | Content |
 | --- | --- |
 | `LINKED-IN.md`, `BLUE-SKY.md`, `MASTODON.md` | The text to paste |
-| `VIDEO.mp4` | The video |
+| `<YYYYMMDDhhmmss>_vscode-aitoolbelt.mp4` | The video. The name has the time of its render, for example `20261228143005_vscode-aitoolbelt.mp4`. |
 | `ALT-TEXT.md` | What the video shows |
 | `facts.md` | The chosen changes with their proof, and the changes that were left out |
 

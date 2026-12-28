@@ -12,11 +12,14 @@ import { join } from 'node:path';
 import { endAtStop, PostsError, reasonOf, run as runProgram, runStep } from './base.mjs';
 import { parseTag } from './range.mjs';
 import { copyFolder } from './recorder.mjs';
+import { fileStamp } from './session.mjs';
 import { buildFilm, checkStoryboard, MAX_SECONDS, MIN_SECONDS, STORYBOARD } from './storyboard.mjs';
 import { finding } from './texts.mjs';
 import { findEntry, findPrograms, makeSheet } from './tools.mjs';
 
-const VIDEO = 'VIDEO.mp4';
+const VIDEO_END = '_vscode-aitoolbelt.mp4';
+// For messages when there is no video yet.
+const ANY_VIDEO = `<YYYYMMDDhhmmss>${VIDEO_END}`;
 const SIZE = { width: 1920, height: 1080 };
 const RATE = 30;
 const MAX_BYTES = 90_000_000;
@@ -27,6 +30,14 @@ const MINUTE = 60_000;
 const PAGE = new URL('../../film/film.html', import.meta.url).href;
 
 const defaultWorkers = () => Math.max(1, Math.min(10, availableParallelism() - 2));
+
+// Gives the names of the videos in the folder. The newest one is the last one.
+async function videoNames(folder) {
+  const names = await readdir(folder);
+  return names
+    .filter((name) => name.endsWith(VIDEO_END) && /^\d{14}$/.test(name.slice(0, -VIDEO_END.length)))
+    .sort();
+}
 
 async function readOptional(file) {
   try {
@@ -239,6 +250,7 @@ export async function renderVideo({
   programs,
   workers = defaultWorkers(),
   run = runProgram,
+  now = () => new Date(),
   openBrowser,
 }) {
   const { tag, film } = await loadFilm(folder, config);
@@ -250,11 +262,14 @@ export async function renderVideo({
   const open = openBrowser ?? (await findBrowser({ run, config, programs, tag }));
   await drawPictures({ openBrowser: open, film, pictures, workers });
 
-  const video = join(folder, VIDEO);
-  const temporary = join(folder, 'VIDEO.new.mp4');
+  const name = fileStamp(now()) + VIDEO_END;
+  const video = join(folder, name);
+  const temporary = join(folder, 'new.mp4');
   try {
     await encode({ run, programs, frames, target: temporary });
     await rename(temporary, video);
+    const old = (await videoNames(folder)).filter((other) => other !== name);
+    for (const other of old) await rm(join(folder, other), { force: true });
   } finally {
     await rm(temporary, { force: true });
   }
@@ -302,10 +317,10 @@ async function makeVideoSheet({ run, config, programs, video }) {
 }
 
 // Checks the output of ffprobe with -show_streams and -show_format.
-export function checkProbe(probe, { fastStart, bytes }) {
+export function checkProbe(probe, { name = ANY_VIDEO, fastStart, bytes }) {
   const findings = [];
   const check = (isGood, rule, message, value) => {
-    if (!isGood) findings.push(finding(VIDEO, rule, message, value));
+    if (!isGood) findings.push(finding(name, rule, message, value));
   };
   const seconds = Number(probe.format?.duration);
   check(
@@ -356,22 +371,23 @@ export async function isFastStart(file) {
 export async function checkVideo(folder, { config, run = runProgram }) {
   const result = await readStoryboard(folder, config);
   if (!result) return [];
-  const video = join(folder, VIDEO);
-  const stats = await stat(video).catch(() => null);
-  if (!stats) {
-    return [...result.problems, finding(VIDEO, 'missing-file', `The file ${VIDEO} is missing.`)];
+  const name = (await videoNames(folder)).at(-1);
+  if (!name) {
+    return [...result.problems, finding(ANY_VIDEO, 'missing-file', `The file ${ANY_VIDEO} is missing.`)];
   }
+  const video = join(folder, name);
+  const stats = await stat(video);
   const problems = [...result.problems];
   if (stats.mtimeMs < (await stat(join(folder, STORYBOARD))).mtimeMs) {
-    const text = `${VIDEO} is older than ${STORYBOARD}. Run the command render again.`;
-    problems.push(finding(VIDEO, 'outdated', text));
+    const text = `${name} is older than ${STORYBOARD}. Run the command render again.`;
+    problems.push(finding(name, 'outdated', text));
   }
   const { ffprobe, env } = await findPrograms({ run, config });
   const args = ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', video];
   const { code, stdout } = await run(ffprobe, args, { env });
   if (code !== 0) {
-    return [...problems, finding(VIDEO, 'video', `${VIDEO} is no video that ffprobe can read.`)];
+    return [...problems, finding(name, 'video', `${name} is no video that ffprobe can read.`)];
   }
-  const facts = { fastStart: await isFastStart(video), bytes: stats.size };
+  const facts = { name, fastStart: await isFastStart(video), bytes: stats.size };
   return [...problems, ...checkProbe(JSON.parse(stdout), facts)];
 }
