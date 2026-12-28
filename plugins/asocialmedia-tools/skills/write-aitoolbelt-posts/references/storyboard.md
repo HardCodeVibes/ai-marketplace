@@ -14,7 +14,7 @@ The first scene is a hook, and the last one is an end. The film needs two or thr
 | `logo` | `seconds`, `text`. The icon and the name come by themselves. |
 | `card` | `seconds`, `background`, `title` (a list of 1 or 2 lines), `text`, `picture` |
 | `clip` | `recording` (name of the scene), `label`, `parts`, `camera`, `captions`. It has no `seconds`: its length comes from its parts. |
-| `end` | `seconds`, `text`, `replayed`. The addresses and "Part of HardCodeVibes" come by themselves. |
+| `end` | `seconds`, `text`, `replayed`. The short links `kloubi-l.ink/vscode-aitoolbelt` and `kloubi-l.ink/hardcodevibes`, and "Part of HardCodeVibes" come by themselves from `film/film.js`. Only the video has short links. The posts keep the long addresses. |
 
 Set `"replayed": true` in the end when a clip shows an agent. The recorded scenes replay the agent dialog, and the end card
 then says so. A scene without an agent does not need it. When a recording has an

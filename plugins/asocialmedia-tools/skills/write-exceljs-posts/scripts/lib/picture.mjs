@@ -117,8 +117,8 @@ export function buildPicture(picture, result, config) {
     code: result.code,
     before: part('before'),
     after: part('after'),
-    address: withoutScheme(config.productUrl),
-    project: `Part of ${config.projectName}`,
+    address: withoutScheme(config.pictureUrls.product),
+    project: `Part of ${config.projectName}\n${withoutScheme(config.pictureUrls.project)}`,
   };
   return { problems, data };
 }

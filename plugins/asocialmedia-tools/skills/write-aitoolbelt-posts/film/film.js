@@ -172,8 +172,8 @@ window.film = (() => {
       const name = addWords(add(root, 'div', 'display name'), 'AI TOOLBELT');
       const text = addWords(add(root, 'div', 'display text'), scene.text);
       const address = add(root, 'div', 'address');
-      add(address, 'div', 'project', 'Part of HardCodeVibes');
-      add(address, 'div', 'display link', 'hardcodevibes.github.io/vscode-aitoolbelt');
+      add(address, 'div', 'project', 'Part of HardCodeVibes: kloubi-l.ink/hardcodevibes');
+      add(address, 'div', 'display link', 'kloubi-l.ink/vscode-aitoolbelt');
       const replayed = 'The agent dialog is replayed and shortened. VS Code and AI ToolBelt are real.';
       const note = add(root, 'div', 'note', scene.replayed ? replayed : '');
       return (time) => {

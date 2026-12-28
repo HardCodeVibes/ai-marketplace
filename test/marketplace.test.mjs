@@ -12,7 +12,7 @@ const json = (path) => JSON.parse(text(path));
 
 const CLAUDE = '.claude-plugin/marketplace.json';
 const CODEX = '.agents/plugins/marketplace.json';
-const VERSIONS = { 'exceljs-tools': '0.1.0', 'asocialmedia-tools': '0.3.0' };
+const VERSIONS = { 'exceljs-tools': '0.1.0', 'asocialmedia-tools': '0.3.1' };
 const PLUGINS = Object.keys(VERSIONS);
 const manifestsOf = (name) => [
   `plugins/${name}/.claude-plugin/plugin.json`,

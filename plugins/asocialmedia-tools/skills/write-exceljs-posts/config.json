@@ -12,6 +12,10 @@
   "productUrl": "https://github.com/HardCodeVibes/exceljs",
   "projectUrl": "https://hardcodevibes.github.io/",
   "projectName": "HardCodeVibes",
+  "pictureUrls": {
+    "product": "https://kloubi-l.ink/exceljs",
+    "project": "https://kloubi-l.ink/hardcodevibes"
+  },
   "posts": {
     "linkedin": { "max": 3000, "aimMin": 600, "aimMax": 1200, "firstParagraph": 140 },
     "bluesky": { "max": 300 },
