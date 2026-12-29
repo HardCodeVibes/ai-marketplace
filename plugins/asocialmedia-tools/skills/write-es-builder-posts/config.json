@@ -1,0 +1,37 @@
+{
+  "repoDir": "/workspace/es-builder",
+  "aitoolsDir": "/workspace/.aitools",
+  "sessionPath": "social-media/es-builder",
+  "cacheDir": "~/.cache/es-builder-posts",
+  "demosDir": "~/.cache/es-builder-demos",
+  "releaseApi": "https://api.github.com/repos/HardCodeVibes/es-builder/releases/tags/",
+  "oldestVideoTag": "webui-v1.1.0",
+  "productUrl": "https://hardcodevibes.github.io/es-builder/",
+  "projectUrl": "https://hardcodevibes.github.io/",
+  "projectName": "HardCodeVibes",
+  "videoLinks": { "product": "kloubi-l.ink/es-builder", "project": "kloubi-l.ink/hardcodevibes" },
+  "hashtags": ["#OpenSource", "#RaspberryPi", "#RetroGaming", "#VibeCoding", "#HardCodeVibes"],
+  "posts": {
+    "linkedin": { "max": 3000, "aimMin": 600, "aimMax": 1200, "firstParagraph": 140 },
+    "bluesky": { "max": 300 },
+    "mastodon": { "max": 500, "linkLength": 23 },
+    "altText": { "max": 1500 }
+  },
+  "works": {
+    "epicnoir": { "title": "EpicNoir", "kind": "theme", "author": "c64-dev and Chicuelo", "license": "CC BY-NC-SA 4.0", "url": "https://github.com/c64-dev/es-theme-epicnoir", "changed": "backgrounds changed" },
+    "nova": { "title": "Nova the Squirrel", "kind": "game", "author": "NovaSquirrel", "license": "GPL-3.0 or later, graphics CC BY-NC-SA 4.0", "url": "https://github.com/NovaSquirrel/NovaTheSquirrel" },
+    "thwaite": { "title": "Thwaite", "kind": "game", "author": "Damian Yerrick", "license": "GPL-3.0 or later", "url": "https://github.com/pinobatch/thwaite-nes" },
+    "libbet": { "title": "Libbet and the Magic Floor", "kind": "game", "author": "Damian Yerrick", "license": "zlib", "url": "https://github.com/pinobatch/libbet" }
+  },
+  "scenes": {
+    "tv": { "density": 1, "isGame": true, "works": ["epicnoir", "nova", "thwaite"], "replayed": [], "hash": "7187998abe3e5e17a61a118f71ebb326d37a6c9d15aeb67830e0ba6c65aba576" },
+    "overview": { "density": 2, "isGame": true, "works": ["epicnoir", "nova", "thwaite"], "replayed": [], "hash": "548b584950c22fc46d5c52a156cc5544c9084d3e00a75d70334a43b6421166cb" },
+    "upload": { "density": 2, "works": ["thwaite", "libbet"], "replayed": [], "hash": "10fb7bf319ace3f7f37f7931ae766ef043349700dc357e36475c5baa0a72955f" },
+    "games": { "density": 2, "works": ["thwaite", "libbet"], "replayed": ["the start of the game"], "hash": "76736f4cecd59d3ee767d9f022d654fe68b696bb17f520d6ccc9e02a675dfc6b" },
+    "usb": { "density": 2, "works": ["thwaite", "libbet"], "replayed": ["the USB stick"], "hash": "ab2b4518a6e7b25ddef3353ac9d411ea69ab531d5fe6241e58226f5f9350662a" },
+    "controllers": { "density": 2, "works": [], "replayed": ["Bluetooth"], "hash": "6c25fd2155492840e6e9d2cbb7f9c8293aa5be5e0bb70b3a0bcdf12e1e2d77ab" },
+    "hotspot": { "density": 2, "works": [], "replayed": ["Wi-Fi"], "hash": "641b3466c7b9ea48a215e83a5c5f0f27b352a57e6c1440ade65d37895e71ecbc" },
+    "build": { "density": 2, "works": [], "replayed": ["the build"], "hash": "686dde415e0aad0fc82a1f5d9b89920f06160872c496397c52a03e7ea9ad17da" }
+  },
+  "blockedScenes": ["update"]
+}

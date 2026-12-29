@@ -1,0 +1,19 @@
+{
+  "tag_name": "webui-v1.2.1",
+  "html_url": "https://github.com/HardCodeVibes/es-builder/releases/tag/webui-v1.2.1",
+  "draft": false,
+  "assets": [
+    {
+      "name": "emustation-rpi4-1.2.1.esu",
+      "state": "uploaded"
+    },
+    {
+      "name": "emustation-vm-amd64-1.2.1.esu",
+      "state": "uploaded"
+    },
+    {
+      "name": "emustation-vm-arm64-1.2.1.esu",
+      "state": "uploaded"
+    }
+  ]
+}

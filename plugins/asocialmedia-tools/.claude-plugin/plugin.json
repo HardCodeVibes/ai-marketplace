@@ -1,7 +1,7 @@
 {
   "name": "asocialmedia-tools",
-  "version": "0.3.1",
-  "description": "Social media tools of HardCodeVibes: write posts about a release of AI ToolBelt or exceljs, with a short video or a before/after picture.",
+  "version": "0.4.0",
+  "description": "Social media tools of HardCodeVibes: write posts about a release of AI ToolBelt, EmuStation Builder or exceljs, with a short video or a before/after picture.",
   "author": {
     "name": "Marcel Joachim Kloubert"
   },
@@ -14,6 +14,7 @@
     "bluesky",
     "mastodon",
     "vscode-aitoolbelt",
+    "es-builder",
     "exceljs"
   ]
 }

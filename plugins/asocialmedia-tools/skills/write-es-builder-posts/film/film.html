@@ -1,0 +1,80 @@
+<!doctype html>
+<!--
+  Copyright 2026 Marcel Joachim Kloubert <marcel@kloubert.dev>
+  Licensed under the MIT License. See LICENSE in the project root for details.
+  SPDX-License-Identifier: MIT
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>EmuStation Builder film</title>
+    <style>
+      @font-face {
+        font-family: Archivo;
+        src: url(fonts/archivo.woff2);
+        font-weight: 100 900;
+        font-stretch: 62% 125%;
+      }
+      @font-face {
+        font-family: Inter;
+        src: url(fonts/inter.woff2);
+        font-weight: 100 900;
+      }
+      * { box-sizing: border-box; margin: 0; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #f2f1ee; }
+      body { position: relative; font-family: Inter; color: #101014; }
+
+      .scene { position: absolute; inset: 0; overflow: hidden; display: none; }
+      .display { font-family: Archivo; font-stretch: 125%; font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; }
+      .grid {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(#10101412 1px, transparent 1px) 0 -1px / 120px 120px,
+          linear-gradient(90deg, #10101412 1px, transparent 1px) -1px 0 / 120px 120px,
+          #f2f1ee;
+      }
+      /* A word rises out of its own box. The box is a little larger than the word, so no letter is cut. */
+      .word { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.06em 0.12em 0; margin: 0 -0.06em -0.12em 0; }
+      .word > span { display: inline-block; }
+
+      .hook .messages { position: absolute; inset: 0 120px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+      .hook .message { padding: 34px 48px; border-radius: 44px; font-size: 84px; font-weight: 700; letter-spacing: -0.03em; line-height: 102px; white-space: nowrap; }
+      .hook .left { align-self: flex-start; background: #fff; border-bottom-left-radius: 8px; transform-origin: 0 100%; }
+      .hook .right { align-self: flex-end; background: #101014; color: #fff; border-bottom-right-radius: 8px; transform-origin: 100% 100%; }
+      .hook .left + .right, .hook .right + .left { margin-top: 50px; }
+      .hook.on-black .right { background: #2d81ff; }
+
+      .logo img { position: absolute; left: 810px; top: 90px; width: 300px; }
+      .logo .name { position: absolute; top: 440px; width: 100%; text-align: center; font-size: 204px; font-weight: 850; }
+      .logo .text { position: absolute; top: 905px; width: 100%; text-align: center; font-size: 62px; font-weight: 600; }
+
+      .card .texts { position: absolute; left: 130px; top: 0; height: 100%; width: 1250px; display: flex; flex-direction: column; justify-content: center; }
+      .card .title { font-size: 138px; white-space: nowrap; }
+      .card .text { margin-top: 44px; max-width: 1010px; font-size: 47px; font-weight: 500; line-height: 1.3; text-wrap: balance; }
+      .card svg { position: absolute; right: 110px; top: 310px; width: 460px; height: 460px; overflow: visible; }
+      .card svg > g { transform-box: fill-box; transform-origin: 50% 50%; }
+      .card.on-black svg { --dark: #3a3a46; }
+
+      .clip .space { position: absolute; inset: 0; perspective: 2200px; }
+      .clip .window { position: absolute; border-radius: 18px; overflow: hidden; background: #181818; box-shadow: 0 40px 90px -20px #10101480, 0 0 0 1px #10101430; }
+      .clip canvas { display: block; }
+      .clip .bar { position: absolute; left: 180px; right: 100px; top: 940px; height: 110px; display: flex; align-items: center; gap: 34px; }
+      .clip .label { flex: none; padding: 14px 24px; border-radius: 10px; font: 600 32px Archivo; font-stretch: 112%; }
+      .clip .captions { position: relative; flex: 1; height: 84px; overflow: hidden; }
+      .clip .captions div { position: absolute; left: 0; top: 0; line-height: 84px; font-size: 60px; font-weight: 700; letter-spacing: -0.025em; white-space: nowrap; }
+
+      .end img { position: absolute; left: 130px; top: 80px; width: 210px; }
+      .end .name { position: absolute; left: 126px; top: 330px; font-size: 196px; font-weight: 850; white-space: nowrap; }
+      .end .text { position: absolute; left: 130px; top: 482px; font-size: 60px; font-weight: 700; white-space: nowrap; }
+      .end .address { position: absolute; left: 130px; top: 600px; padding: 30px 40px; border-radius: 16px; background: #b8262c; color: #fff; transform-origin: 0 50%; }
+      .end .project { margin-bottom: 8px; font: 500 32px Inter; }
+      .end .link { font-size: 66px; font-weight: 700; white-space: nowrap; }
+      .end .note { position: absolute; left: 130px; right: 100px; top: 850px; font-size: 29px; line-height: 1.5; color: #101014cc; }
+    </style>
+  </head>
+  <body>
+    <script src="pictures.js"></script>
+    <script src="film.js"></script>
+  </body>
+</html>

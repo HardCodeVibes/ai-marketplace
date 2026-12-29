@@ -5,9 +5,11 @@ This is the plugin marketplace `hardcodevibes` for AI agents. It has two plugins
 - `exceljs-tools`: its skill `exceljs-bug-review` takes an issue of
   [exceljs/exceljs](https://github.com/exceljs/exceljs) from the review to a released fix in the fork
   [HardCodeVibes/exceljs](https://github.com/HardCodeVibes/exceljs).
-- `asocialmedia-tools` has two skills. They post nothing.
+- `asocialmedia-tools` has three skills. They post nothing.
   - `write-aitoolbelt-posts` writes posts and records a short video about a release of
     [AI ToolBelt](https://hardcodevibes.github.io/vscode-aitoolbelt/).
+  - `write-es-builder-posts` writes posts and records a short video about a release of
+    [EmuStation Builder](https://hardcodevibes.github.io/es-builder/).
   - `write-exceljs-posts` writes posts and makes a before/after picture about a release of the fork
     [HardCodeVibes/exceljs](https://github.com/HardCodeVibes/exceljs).
 
@@ -71,7 +73,7 @@ codex plugin marketplace add HardCodeVibes/ai-marketplace
 Then install `exceljs-tools` or `asocialmedia-tools`: in Codex CLI, enter `/plugins` to open the plugin browser. In the ChatGPT desktop
 app, use the Plugins Directory. Start a new session after that.
 
-The skills `write-aitoolbelt-posts` and `write-exceljs-posts` were not tested in Codex.
+The three skills of `asocialmedia-tools` were not tested in Codex.
 
 ## opencode and other agents
 
@@ -82,10 +84,11 @@ this repository:
 mkdir -p ~/.claude/skills
 cp -R plugins/exceljs-tools/skills/exceljs-bug-review ~/.claude/skills/
 cp -R plugins/asocialmedia-tools/skills/write-aitoolbelt-posts ~/.claude/skills/
+cp -R plugins/asocialmedia-tools/skills/write-es-builder-posts ~/.claude/skills/
 cp -R plugins/asocialmedia-tools/skills/write-exceljs-posts ~/.claude/skills/
 ```
 
-The skills `write-aitoolbelt-posts` and `write-exceljs-posts` were not tested in opencode or in other agents.
+The three skills of `asocialmedia-tools` were not tested in opencode or in other agents.
 
 For an update, delete the copy and copy the folder again. Other agents with the Agent Skills format can use the
 same folder in their own skills folder.
@@ -248,6 +251,57 @@ The folders and the limits are in
 
 The script of the skill never sends a post. For the video it downloads tools: npm packages, the VS Code server,
 browsers and Debian packages. The setup accepts the license terms of the VS Code server for you.
+
+## Use write-es-builder-posts
+
+The skill makes what you need to announce a release of EmuStation Builder: posts for LinkedIn, Bluesky and Mastodon, and one
+silent video of 30 to 60 seconds. **It posts nothing.** It has no login. You post the texts yourself.
+
+```text
+/asocialmedia-tools:write-es-builder-posts
+/asocialmedia-tools:write-es-builder-posts 1.1.0
+/asocialmedia-tools:write-es-builder-posts 1.0.0 1.1.0
+```
+
+The values work as for `write-aitoolbelt-posts`. `1.1.0`, `v1.1.0` and `webui-v1.1.0` mean the same git tag.
+
+In Codex and opencode, ask the agent: "Use the skill write-es-builder-posts with 1.0.0 1.1.0."
+
+Each video first shows EmulationStation and a free game, because many people do not know the project yet. Then it shows what is new. Each
+post says if people get it with an update in the web UI or with a new image.
+
+### Result
+
+Each call makes a new folder in `/workspace/.aitools/social-media/es-builder/`.
+
+| File | Content |
+| --- | --- |
+| `LINKED-IN.md`, `BLUE-SKY.md`, `MASTODON.md` | The text to paste |
+| `<YYYYMMDDhhmmss>_es-builder.mp4` | The video |
+| `ALT-TEXT.md` | What the video shows |
+| `facts.md` | The chosen changes with their proof, the changes that were left out, and the credits of the video |
+
+The folder also has `storyboard.json`, the plan of the video. With only fixes, you get the posts and `facts.md`, but no video. When
+a release has nothing that people notice, you get only `facts.md` with the reason.
+
+**The video has the license CC BY-NC-SA 4.0**, because it shows the theme EpicNoir and the game Nova the Squirrel. Do not use it for paid ads.
+The end card has the credits. The video is recorded on a computer, not on a Raspberry Pi, and it says so.
+
+### Requirements
+
+- The project es-builder in `/workspace/es-builder`, with its git tags. The skill only reads it.
+- Node.js 24 and git
+- For the video: Debian 12, a C++ compiler, Go, `tailwindcss`, and tag webui-v1.1.0 or newer
+- About 2 GB of free space for the cache in `~/.cache/es-builder-demos`, and more for the recordings in `~/.cache/es-builder-posts`.
+  The first setup can take up to an hour, because it builds EmulationStation.
+
+The folders, the limits and the credits are in
+[config.json](plugins/asocialmedia-tools/skills/write-es-builder-posts/config.json).
+
+### What goes to the internet
+
+The script of the skill never sends a post. It asks the public API of GitHub if the release is ready. For the video, the recorder of es-builder
+downloads its tools, the theme and the free games.
 
 ## Use write-exceljs-posts
 

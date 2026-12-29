@@ -28,7 +28,7 @@
         "path": "plugins/asocialmedia-tools",
         "ref": "main"
       },
-      "description": "Social media tools of HardCodeVibes: write posts about a release of AI ToolBelt or exceljs, with a short video or a before/after picture.",
+      "description": "Social media tools of HardCodeVibes: write posts about a release of AI ToolBelt, EmuStation Builder or exceljs, with a short video or a before/after picture.",
       "author": {
         "name": "Marcel Joachim Kloubert"
       },

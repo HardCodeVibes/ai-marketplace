@@ -43,6 +43,18 @@ still work.
 
 The end card in `film/film.js` has its own copy of the name HardCodeVibes. Change it together with `config.json`.
 
+The recorder and the film of `write-es-builder-posts` depend on `scripts/demos` of the project es-builder. When that folder changes, check this:
+
+- `PATCHES` in `scripts/lib/recorder.mjs` still fits. If not, `setup` stops with the error `recorder-changed`.
+- `scenes` in `config.json` still says which works and replayed parts each scene shows. The credits of the video come from it. Add new scenes there.
+  `hash` belongs to the files of the scene. After a change, a test fails and shows the new value. Look at the scene before you copy it.
+  Also look at the list of games in `scripts/demos/lib/tv.sh`, because `hash` does not have this file.
+- `setup`, `record` and `render` still work.
+
+When a scene shows a new game or theme, add it to `works` in `config.json`.
+
+`write-es-builder-posts` started as a copy of `write-aitoolbelt-posts`. When you fix a bug in shared code, check all three skill folders.
+
 `write-exceljs-posts` has its own copies of `base.mjs`, `session.mjs`, `lock.mjs` and `texts.mjs`, because each skill folder must work alone.
 When you fix a bug in one copy, check the other one. It also uses the browser and the system libraries in the cache of AI ToolBelt
 (`demosDir` in `config.json`). When the original exceljs has a new stable release, change `originalVersion` in `config.json`.
