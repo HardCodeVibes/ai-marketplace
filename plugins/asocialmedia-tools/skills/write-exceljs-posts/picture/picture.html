@@ -41,6 +41,8 @@
       #before .tag { background: #ff5c39; }
       #after .tag { background: #00d68f; }
       .tag span { font-family: Mono; }
+      #alias { display: flex; align-items: center; justify-content: space-between; font-size: 25px; font-weight: 600; white-space: pre; }
+      #alias .command { font: 25px Mono; font-variant-ligatures: none; }
       #foot { display: flex; align-items: center; justify-content: space-between; font-size: 27px; font-weight: 600; }
       #project { text-align: right; white-space: pre; }
       #address { padding: 14px 24px; border-radius: 12px; background: #2d81ff; color: #fff; font-size: 32px; font-weight: 700; }
@@ -57,6 +59,7 @@
       <div class="head"><div class="tag"><span>✓</span> AFTER</div><div class="label"></div></div>
       <div class="lines"></div>
     </div>
+    <div id="alias"><div class="label"></div><div class="command"></div></div>
     <div id="foot"><div id="address"></div><div id="project"></div></div>
     <script src="data.js"></script>
     <script>
@@ -79,11 +82,12 @@
       const rows = [data.before.rows, data.after.rows];
       const isShort = rows.every((lines) => lines.length <= 2 && lines.every((line) => line.length <= 24));
       document.body.classList.toggle('big', isShort);
+      for (const name of ['label', 'command']) find(`#alias .${name}`).textContent = data.alias[name];
       find('#address').textContent = data.address;
       find('#project').textContent = data.project;
 
       // The state says if everything is drawn, and which parts are too large.
-      const PARTS = ['title', 'code', 'before', 'after', 'foot'];
+      const PARTS = ['title', 'code', 'before', 'after', 'alias', 'foot'];
       const room = document.body.clientWidth - 2 * 56;
       const isWide = (element) => element.scrollWidth > element.clientWidth || element.offsetWidth > room;
       const fonts = ['800 68px Archivo', '600 27px Inter', '31px Mono'];

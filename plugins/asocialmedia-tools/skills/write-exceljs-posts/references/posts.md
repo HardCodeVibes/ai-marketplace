@@ -17,16 +17,19 @@ write Excel files, and many of them use the original exceljs. It must sound like
 - Say that the fork is part of the project HardCodeVibes, with its address https://hardcodevibes.github.io/. The word
   must be in the text. The hashtag and the address do not count.
 - Have at least these hashtags: #OpenSource #NodeJS #Excel #VibeCoding #HardCodeVibes
+- Say in each post that the fork can replace exceljs with an npm alias, so the imports in the code stay the same. Use the word "alias".
+  This is proven and needs no entry in facts.md. Do not promise more: never say that everything else stays the same, too.
 - Plain text only. The networks show Markdown marks as they are. So use no `**`, no backticks, no headings and no `[text](address)`.
 - No placeholder text, also not in angle brackets.
 
 | Network | File | Limit | Style |
 | --- | --- | --- | --- |
-| LinkedIn | LINKED-IN.md | 3,000 characters, aim for 600 to 1,200 | The first paragraph has at most 140 characters and works alone. Then the cause, the fix, the command `npm install @hardcodevibes/exceljs`, and that the fork is not affiliated with the original project. |
+| LinkedIn | LINKED-IN.md | 3,000 characters, aim for 600 to 1,200 | The first paragraph has at most 140 characters and works alone. Then the cause, the fix, the alias with the command `npm install exceljs@npm:@hardcodevibes/exceljs`, and that the fork is not affiliated with the original project. |
 | Bluesky | BLUE-SKY.md | 300 characters with everything | One problem, personal and direct. The addresses may be without `https://` to save room. |
 | Mastodon | MASTODON.md | 500 characters, each address counts as 23 | For people who like open source: MIT license, technical and honest. Exactly the five hashtags. |
 
 **No @ on Mastodon:** never write `@hardcodevibes/exceljs` there, except in an address. Mastodon can read it as the name of an account.
+So name the alias there only in words, without the command. Bluesky has no room for the command, so do the same there.
 
 **The note about AI:** Fosstodon asks for a note when a picture was made with generative AI. So MASTODON.md has one short sentence
 such as "I made the picture with AI help." The words "picture", "AI" and "made" must be in the same sentence. The other two posts do not
@@ -60,8 +63,8 @@ It happens with texts like part_x0041_1. Excel files use codes such as _x0041_ f
 
 Version 5.0.2 of our maintained fork keeps the text as it is. Most files never have this problem. If you write IDs from other systems into Excel files, check yours.
 
-To try the fork, install it and change the name in your import:
-npm install @hardcodevibes/exceljs
+To try the fork, install it with an npm alias. Your imports stay the same:
+npm install exceljs@npm:@hardcodevibes/exceljs
 
 The fix is based on a pull request of the original project. The fork is not affiliated with that project.
 https://github.com/HardCodeVibes/exceljs
@@ -74,7 +77,7 @@ It is part of HardCodeVibes: https://hardcodevibes.github.io/
 ### Bluesky
 
 ```text
-Save the text part_x0041_1 with exceljs, load the file again, and you get partA1. There is no error. Our maintained fork keeps your text.
+Save part_x0041_1 with exceljs, load it again, and you get partA1. No error. Our maintained fork keeps your text, and with an npm alias you keep your imports.
 
 github.com/HardCodeVibes/exceljs
 Part of HardCodeVibes: hardcodevibes.github.io/
@@ -86,6 +89,8 @@ Part of HardCodeVibes: hardcodevibes.github.io/
 
 ```text
 In Excel files, _x0041_ is a code for the letter A. So when you save the text part_x0041_1 with exceljs 4.4.0 and load it again, you get partA1. Version 5.0.2 of our maintained fork keeps the text.
+
+You can install it with an npm alias and leave your imports as they are.
 
 MIT license: https://github.com/HardCodeVibes/exceljs
 Part of HardCodeVibes: https://hardcodevibes.github.io/
@@ -99,6 +104,8 @@ I made the picture with AI help.
 
 ```text
 Some programs, for example openpyxl, store the notes of an Excel sheet under other file names than Excel does. exceljs could not load such a workbook. Version 5.0.6 of our maintained fork finds the notes and loads it.
+
+Install it with an npm alias, and you don't have to touch your imports.
 
 MIT license: https://github.com/HardCodeVibes/exceljs
 Part of HardCodeVibes: https://hardcodevibes.github.io/

@@ -43,6 +43,7 @@ describe('buildPicture', () => {
         code: ["cell.value = 'part_x0041_1';"],
         before: { label: 'exceljs 4.4.0', rows: ['partA1'] },
         after: { label: '@hardcodevibes/exceljs 5.0.6', rows: ['part_x0041_1'] },
+        alias: { label: 'Keep your imports:', command: 'npm install exceljs@npm:@hardcodevibes/exceljs' },
         address: 'kloubi-l.ink/exceljs',
         project: 'Part of HardCodeVibes\nkloubi-l.ink/hardcodevibes',
       },

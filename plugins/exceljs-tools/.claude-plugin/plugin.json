@@ -1,6 +1,6 @@
 {
   "name": "exceljs-tools",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Tools for the fork HardCodeVibes/exceljs: review an issue of exceljs/exceljs and release the fix.",
   "author": {
     "name": "Marcel Joachim Kloubert"

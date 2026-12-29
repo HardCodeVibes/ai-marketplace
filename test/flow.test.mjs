@@ -718,6 +718,8 @@ test('comment takes the authors from state.json', async () => {
   const nextStep = await flow.read('next-step.md');
   assert.equal(link(nextStep), 'https://github.com/HardCodeVibes/exceljs/issues/11');
   assert.ok(nextStep.includes(comment));
+  // the comment has a code block, so its own fence is longer
+  assert.ok(nextStep.includes(`\x60\x60\x60\x60markdown\n${comment.trimEnd()}\n\x60\x60\x60\x60`));
   assert.ok(nextStep.includes('Paste the text and click "Close with comment".'));
 });
 

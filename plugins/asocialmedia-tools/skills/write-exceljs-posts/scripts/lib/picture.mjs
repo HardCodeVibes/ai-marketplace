@@ -12,7 +12,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { PostsError } from './base.mjs';
 import { DEMO, hashOf, readOptional, RESULT } from './demo.mjs';
 import { fileStamp } from './session.mjs';
-import { finding } from './texts.mjs';
+import { aliasCommand, finding } from './texts.mjs';
 
 const PICTURE = 'picture.json';
 const PICTURE_END = '_exceljs.png';
@@ -117,6 +117,7 @@ export function buildPicture(picture, result, config) {
     code: result.code,
     before: part('before'),
     after: part('after'),
+    alias: { label: 'Keep your imports:', command: aliasCommand(config) },
     address: withoutScheme(config.pictureUrls.product),
     project: `Part of ${config.projectName}\n${withoutScheme(config.pictureUrls.project)}`,
   };

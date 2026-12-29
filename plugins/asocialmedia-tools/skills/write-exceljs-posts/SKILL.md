@@ -132,7 +132,8 @@ Look at PICTURE. The title must be true for the shown code, and a developer must
 
 1. Read [references/posts.md](references/posts.md). Write FOLDER/LINKED-IN.md, FOLDER/BLUE-SKY.md and FOLDER/MASTODON.md. Each file has only
    the text to paste.
-2. Write FOLDER/ALT-TEXT.md: the title, the code in one sentence, and both results with their versions. At most 1,500 characters.
+2. Write FOLDER/ALT-TEXT.md: the title, the code in one sentence, both results with their versions, and the command with the npm alias
+   that the picture shows. At most 1,500 characters.
 3. If the skill `humanizer` is in your list of skills, use it for the title of the picture, the three posts and the alt text. Tell it the readers, the
    network, the limits, and that facts, code, addresses and hashtags must stay. If it is not there, use the list of signs in posts.md.
 4. Compare each claim, each address and each hashtag with facts.md again. An editor can change the meaning of a sentence. After a new

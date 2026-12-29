@@ -43,6 +43,10 @@ export function countMastodon(text, linkLength) {
   return graphemes(postText(text).replace(ADDRESS, 'x'.repeat(linkLength)));
 }
 
+// The alias keeps the name of the original, so nobody must change an import.
+export const aliasCommand = (config) =>
+  `npm install ${config.originalPackage}@npm:${config.forkPackage}`;
+
 export const finding = (file, rule, message, value) => ({ file, rule, message, value });
 
 const escape = (text) => text.replace(/[.*+?^$\{\}()|[\]\\]/g, '\\$&');
@@ -111,12 +115,13 @@ function forkFindings(file, words, { config, network }) {
     if (!isGood) findings.push(finding(file, rule, message, value));
   };
   check(/\bfork\b/i.test(words), 'fork-word', 'Say that this is a fork of exceljs.');
+  check(/\balias\b/i.test(words), 'alias', 'Say that the imports can stay with an npm alias.');
   const word = words.match(SECURITY)?.[0];
   check(!word, 'security-word', 'Remove the words about security.', word);
   if (network === 'linkedin') {
     const isClear = /\bnot affiliated\b/i.test(words);
     check(isClear, 'affiliation', 'Say that the fork is not affiliated with the original project.');
-    const command = `npm install ${config.forkPackage}`;
+    const command = aliasCommand(config);
     check(words.includes(command), 'npm-command', `Add the command: ${command}`, command);
   }
   if (network === 'mastodon') {
@@ -189,13 +194,22 @@ async function readText(folder, file) {
 
 const missing = (file) => finding(file, 'missing-file', `The file ${file} is missing.`);
 
-function altTextFindings(content, { max }) {
+function altTextFindings(content, config) {
+  const { max } = config.posts.altText;
   const text = postText(content);
   if (!text.trim()) return [finding(ALT_TEXT, 'empty', 'The alt text is empty.')];
+  const problems = [];
   const length = graphemes(text);
-  if (length <= max) return [];
-  const message = `The alt text is too long for Mastodon. The limit is ${max} characters.`;
-  return [finding(ALT_TEXT, 'length', message, length)];
+  if (length > max) {
+    const message = `The alt text is too long for Mastodon. The limit is ${max} characters.`;
+    problems.push(finding(ALT_TEXT, 'length', message, length));
+  }
+  // The picture shows the command, but nobody can copy it from there.
+  const command = aliasCommand(config);
+  if (!text.includes(command)) {
+    problems.push(finding(ALT_TEXT, 'npm-command', `Add the command: ${command}`, command));
+  }
+  return problems;
 }
 
 // Checks the files of a session. There is a picture when there is a picture.json.
@@ -216,7 +230,7 @@ export async function checkTexts(folder, { config }) {
   if (hasPicture) {
     const altText = await readText(folder, ALT_TEXT);
     if (altText === null) problems.push(missing(ALT_TEXT));
-    else problems.push(...altTextFindings(altText, config.posts.altText));
+    else problems.push(...altTextFindings(altText, config));
   }
   return { problems, warnings };
 }

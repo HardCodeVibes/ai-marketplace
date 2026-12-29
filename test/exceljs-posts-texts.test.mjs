@@ -23,13 +23,13 @@ const NOTE = 'I made the picture with AI help.';
 const LINKEDIN = [
   'A part number such as part_x0041_1 can change when exceljs saves and loads your file.',
   'You get partA1, and there is no error. Our maintained fork of exceljs keeps the text as it is. '.repeat(6),
-  'npm install @hardcodevibes/exceljs',
+  'With an npm alias, your imports stay the same:\nnpm install exceljs@npm:@hardcodevibes/exceljs',
   `${PRODUCT}\nThe fork is not affiliated with the original project.`,
   `It is part of the project HardCodeVibes: ${PROJECT}`,
   TAGS,
 ].join('\n\n');
 
-const BLUESKY = `Save the text part_x0041_1 with exceljs, load the file again, and you get partA1. There is no error. Our maintained fork keeps your text.
+const BLUESKY = `Save part_x0041_1 with exceljs, load it, and you get partA1. There is no error. Our maintained fork keeps it. With an npm alias, your imports stay.
 
 github.com/HardCodeVibes/exceljs
 Part of HardCodeVibes: hardcodevibes.github.io/
@@ -38,6 +38,7 @@ ${TAGS}`;
 
 const MASTODON = [
   'Save the text part_x0041_1 with exceljs, load it again, and you get partA1. Our maintained fork keeps your text.',
+  'With an npm alias, your imports stay the same.',
   `MIT license: ${PRODUCT}`,
   `Part of HardCodeVibes: ${PROJECT}`,
   NOTE,
@@ -72,8 +73,14 @@ describe('checkPost', () => {
   });
 
   test('LinkedIn names the command and says that the fork is not affiliated', () => {
-    assert.deepEqual(rules('linkedin', changed('linkedin', 'npm install @hardcodevibes/exceljs', 'npm install it')), ['npm-command']);
+    assert.deepEqual(rules('linkedin', changed('linkedin', 'exceljs@npm:@hardcodevibes/exceljs', '@hardcodevibes/exceljs')), ['npm-command']);
     assert.deepEqual(rules('linkedin', changed('linkedin', 'not affiliated', 'separate')), ['affiliation']);
+  });
+
+  test('each post names the npm alias', () => {
+    for (const network of Object.keys(GOOD)) {
+      assert.deepEqual(rules(network, changed(network, 'an npm alias', 'npm')), ['alias'], network);
+    }
   });
 
   test('Mastodon has no text that looks like an account', () => {
@@ -116,13 +123,15 @@ describe('checkTexts', () => {
     for (const [name, text] of Object.entries(files)) await writeFile(join(dir, name), text);
     return (await checkTexts(dir, { config })).problems.map(({ file, rule }) => `${file} ${rule}`);
   }
+  const altText = (length) => `npm install exceljs@npm:@hardcodevibes/exceljs `.padEnd(length, 'a');
   const posts = { 'LINKED-IN.md': LINKEDIN, 'BLUE-SKY.md': BLUESKY, 'MASTODON.md': MASTODON };
 
   test('needs an alt text only with a picture', async () => {
     const withPicture = { ...posts, 'picture.json': '{}' };
     assert.deepEqual(await session(withPicture), ['ALT-TEXT.md missing-file']);
-    assert.deepEqual(await session({ ...withPicture, 'ALT-TEXT.md': 'a'.repeat(1500) }), []);
-    assert.deepEqual(await session({ ...withPicture, 'ALT-TEXT.md': 'a'.repeat(1501) }), ['ALT-TEXT.md length']);
+    assert.deepEqual(await session({ ...withPicture, 'ALT-TEXT.md': altText(1500) }), []);
+    assert.deepEqual(await session({ ...withPicture, 'ALT-TEXT.md': altText(1501) }), ['ALT-TEXT.md length']);
+    assert.deepEqual(await session({ ...withPicture, 'ALT-TEXT.md': 'Two dates' }), ['ALT-TEXT.md npm-command']);
     const without = { ...posts, 'MASTODON.md': MASTODON.replace(NOTE, '') };
     assert.deepEqual(await session(without), []);
   });

@@ -73,11 +73,24 @@ test('renderIssue stops when a value is missing', () => {
   }
 });
 
-test('renderComment equals the comment in issue 11 of the fork', () => {
+// The tip after the comment. The "@" before the version is needed: npm refuses the alias without it.
+const TIP = [
+  'P.S.: TIP: Use an alias to avoid refactoring imports:',
+  '',
+  '\x60\x60\x60json',
+  '{',
+  '  "dependencies": {',
+  '    "exceljs": "npm:@hardcodevibes/exceljs@^5.0.4"',
+  '  }',
+  '}',
+  '\x60\x60\x60',
+].join('\n');
+
+test('renderComment equals the comment in issue 11 of the fork, with the tip', () => {
   const expected =
     'The new version with the fix https://github.com/HardCodeVibes/exceljs/pull/13 is released with ' +
     'version 5.0.4: https://www.npmjs.com/package/@hardcodevibes/exceljs\n\n' +
-    'Thanks a lot, @axiac @DOKL57 !';
+    `Thanks a lot, @axiac @DOKL57 !\n\n${TIP}`;
   for (const value of [authors, '@axiac @DOKL57']) {
     const text = renderComment({ template: commentTemplate, authors: value, forkPr: 13, version: '5.0.4' });
     assert.equal(text, expected);
@@ -87,7 +100,7 @@ test('renderComment equals the comment in issue 11 of the fork', () => {
 test('renderComment without authors has no thanks line', () => {
   const text = renderComment({ template: commentTemplate, authors: [], forkPr: 13, version: '5.0.4' });
   assert.ok(!text.includes('Thanks'));
-  assert.ok(text.endsWith('@hardcodevibes/exceljs'));
+  assert.ok(text.endsWith(`package/@hardcodevibes/exceljs\n\n${TIP}`));
 });
 
 const title = '[BUG] "a" & $(b) #1 ü 🐛';

@@ -34,6 +34,7 @@ change the output.
 Two results with at most 2 rows and 24 characters get large letters. Try to reach this.
 
 The script adds everything else: versions, the words "Before" and "After", the address and the project.
+The picture also shows how to keep the imports: `npm install exceljs@npm:@hardcodevibes/exceljs`. The script adds this line.
 The picture shows the short links `kloubi-l.ink/exceljs` and `kloubi-l.ink/hardcodevibes`. They come from `pictureUrls` in
 `config.json`. Only the picture has short links. The posts keep the long addresses.
 

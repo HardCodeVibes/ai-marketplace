@@ -119,6 +119,7 @@ the same for both versions, so it is shown once.
 |  AFTER   @hardcodevibes/exceljs 5.0.6|
 |  part_x0041_1                        |
 |                                      |
+| Keep your imports: npm install ...   |  the npm alias, always the same
 | github.com/HardCodeVibes/exceljs     |
 | Part of HardCodeVibes                |
 +--------------------------------------+
@@ -139,7 +140,8 @@ proven claims. These rules are different:
 - Readers are JavaScript and TypeScript developers who read or write Excel files.
 - Each post links https://github.com/HardCodeVibes/exceljs and https://hardcodevibes.github.io/, and names HardCodeVibes in the text.
 - Each post says that this is a maintained fork of exceljs. LinkedIn also says that it is not affiliated with the original project.
-- LinkedIn has the command `npm install @hardcodevibes/exceljs`, without backticks. Mastodon must not have `@hardcodevibes` outside of an
+- Each post says that an npm alias keeps the imports. It shows that the fork can replace the original without a refactoring.
+- LinkedIn has the command `npm install exceljs@npm:@hardcodevibes/exceljs`, without backticks. Mastodon must not have `@hardcodevibes` outside of an
   address, because Mastodon can read it as the name of an account.
 - When a commit says that a fix is based on a pull request of the original project, LinkedIn says so. No person is named or tagged.
 - No words such as "secure", "safe" or "vulnerability-free" about the fork, and no details about open security issues.

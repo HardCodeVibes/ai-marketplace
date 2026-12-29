@@ -63,7 +63,7 @@ export function renderIssue({
 
 export function renderComment({ template, authors, forkPr, version }) {
   const line = authorsLine(authors);
-  const base = line ? template : template.replace(/^.*<AUTHORS>.*$/m, '');
+  const base = line ? template : template.replace(/^.*<AUTHORS>.*\n*/m, '');
   return fill(base, {
     '<AUTHORS>': line,
     '<FORK PR>': forkPr,
